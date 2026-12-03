@@ -3,20 +3,36 @@ import '../styles/global.css'
 
 const availableProducts = [
   {
+    name: 'Codex for VS Code by Altivola',
+    text: 'Pakai Codex CLI langsung di tab editor VS Code. Buka beberapa chat sekaligus dan lanjutkan sesi lama lewat Session Manager.',
+    image: '/products/codex-for-vscode.webp',
+    imageAlt: 'Chat Codex di tab editor VS Code dengan daftar sesi di sidebar',
+    href: 'https://marketplace.visualstudio.com/items?itemName=altivola.codex-for-vscode',
+    cta: 'Install di VS Code',
+  },
+  {
     name: 'altivola-db',
-    text: 'Aplikasi database gratis buat developer. Tinggal download, ada versi Mac dan Windows. Bisa dipakai bareng agent AI lewat MCP.',
+    text: 'Aplikasi database gratis buat Mac dengan Apple Silicon dan Windows x64. Bisa dipakai bareng agent AI lewat MCP.',
     image: '/products/altivola-db.webp',
     imageAlt: 'Tampilan editor SQL dan hasil kueri di altivola-db',
     href: 'https://github.com/altivola/altivola-db#download',
     cta: 'Download gratis',
   },
   {
-    name: 'Hari Bersama',
-    text: 'Bikin undangan nikah online dengan enam pilihan tema. Kirim link khusus buat tiap tamu, kelola RSVP dan check-in lewat QR, lalu kumpulkan foto dari photobooth dan kamera sekali pakai.',
-    image: '/products/hari-bersama.webp',
-    imageAlt: 'Beranda Hari Bersama dengan tiga contoh tampilan undangan nikah di ponsel',
+    name: 'Titip Undang',
+    text: 'Bikin undangan nikah online dengan link khusus buat tiap tamu. Kelola RSVP dan check-in lewat QR, lalu kumpulkan foto dari photobooth dan kamera digital sekali pakai.',
+    image: '/products/titip-undang.webp',
+    imageAlt: 'Beranda Titip Undang dengan contoh undangan Sekar dan Bima',
     href: 'https://wedding.altivola.workers.dev',
     cta: 'Buka website',
+  },
+  {
+    name: 'Altivola Sites',
+    text: 'Bikin website dari template atau halaman kosong. Atur bagian dan fotonya, cek tampilan, lalu terbitkan dan bagikan linknya.',
+    image: '/products/altivola-sites.webp',
+    imageAlt: 'Beranda Altivola Sites dengan pratinjau template interaktif Salah Belok',
+    href: 'https://sites.altivola.workers.dev/demo',
+    cta: 'Coba demo Salah Belok',
   },
 ]
 
@@ -37,7 +53,7 @@ const productIdeas = [
 
 const title = 'Altivola: biar urusan digital kamu beres sendiri'
 const description =
-  'Studio software kecil dari Indonesia. Bikin alat digital yang gampang dipakai siapa aja: aplikasi database gratis, undangan nikah online, sampai tim AI.'
+  'Studio software kecil dari Indonesia. Coba ekstensi Codex buat VS Code, aplikasi database gratis, undangan nikah online, dan aplikasi buat bikin website.'
 
 const field =
   'w-full rounded-xl border border-field bg-bg px-4 py-3.5 text-base text-fg placeholder:text-faint focus:border-accent focus:outline-none'
@@ -110,15 +126,12 @@ const field =
                   class="aspect-[8/5] w-full border-b border-line bg-bg object-cover"
                 />
                 <div class="flex flex-1 flex-col items-start gap-3 px-5 py-6 sm:p-7">
-                  <span class="rounded-full bg-accent px-2.5 py-1 text-sm font-semibold text-bg">
-                    Udah bisa dipakai
-                  </span>
                   <h3 class="font-display text-2xl font-bold">{product.name}</h3>
                   <p class="mb-2 leading-relaxed text-muted">{product.text}</p>
                   <a
                     href={product.href}
                     aria-label={`${product.cta}: ${product.name}`}
-                    class="mt-auto inline-flex min-h-11 items-center rounded-lg border border-field px-4 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="mt-auto inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {product.cta}
                   </a>
@@ -127,15 +140,16 @@ const field =
             ))
           }
         </div>
-        <div class="grid gap-4 md:grid-cols-3">
+      </section>
+
+      <section class="mb-20 border-t border-line pt-6" aria-labelledby="ide-produk">
+        <h2 id="ide-produk" class="mb-5 font-display text-xl font-bold">Masih ide</h2>
+        <div class="grid gap-5 md:grid-cols-3 md:gap-8">
           {
             productIdeas.map((product) => (
-              <article class="flex flex-col gap-3 rounded-2xl border border-line bg-card p-5 sm:p-7">
-                <span class="self-start rounded-full border border-field px-2.5 py-0.5 text-sm text-faint">
-                  Masih ide
-                </span>
-                <h3 class="font-display text-xl font-bold">{product.name}</h3>
-                <p class="leading-relaxed text-muted">{product.text}</p>
+              <article>
+                <h3 class="mb-1 text-base font-semibold">{product.name}</h3>
+                <p class="text-sm leading-relaxed text-muted">{product.text}</p>
               </article>
             ))
           }
