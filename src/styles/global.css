@@ -21,3 +21,231 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
 }
+
+/* Hero: a painted night studio with the isometric desk scene standing on the painted desk.
+   The picture and the anchor share the same cover math, so the scene stays on the desk. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #071012;
+}
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.hero-stage,
+.hero-anchor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100%, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+.hero-stage {
+  animation: hero-drift 28s ease-in-out infinite alternate;
+}
+.hero-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-stage.tall {
+  display: none;
+}
+.hero-anchor {
+  z-index: 1;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .hero-stage.wide {
+    display: none;
+  }
+  .hero-stage.tall {
+    display: block;
+  }
+  .hero-stage,
+  .hero-anchor {
+    width: max(100%, calc(100svh * 941 / 1672));
+    aspect-ratio: 941 / 1672;
+  }
+}
+@keyframes hero-drift {
+  from {
+    scale: 1.02;
+  }
+  to {
+    scale: 1.07;
+    transform: translate(-0.6%, -0.4%);
+  }
+}
+.lamp {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 46vmin;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 190 100 / 0.42), rgb(255 150 60 / 0.12) 40%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: lamp-breathe 5s ease-in-out infinite alternate;
+}
+@keyframes lamp-breathe {
+  to {
+    opacity: 0.75;
+  }
+}
+.hero-rain {
+  position: absolute;
+  inset: -20%;
+  background:
+    repeating-linear-gradient(100deg, transparent 0 26px, rgb(180 220 230 / 0.06) 26px 27px, transparent 27px 71px),
+    repeating-linear-gradient(96deg, transparent 0 41px, rgb(180 220 230 / 0.04) 41px 42px, transparent 42px 97px);
+  background-size:
+    100% 260px,
+    100% 350px;
+  animation: hero-rain 1s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes hero-rain {
+  to {
+    background-position:
+      -30px 260px,
+      -40px 350px;
+  }
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(5 9 10 / 0.88) 0%, rgb(5 9 10 / 0.6) 38%, transparent 62%),
+    linear-gradient(0deg, #0a0a0a 0%, transparent 18%);
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgb(5 9 10 / 0.86) 0%, rgb(5 9 10 / 0.55) 48%, transparent 70%),
+      linear-gradient(0deg, #0a0a0a 0%, transparent 10%);
+  }
+}
+.hero-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-bottom: 12vh;
+}
+.hero-kicker {
+  color: #ffc876;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* The scene sits on the empty desk, lit by the lamp. */
+.desk {
+  --k: 1;
+  position: absolute;
+  left: 73%;
+  top: 71%;
+  width: 23%;
+  margin: 0;
+  translate: -50% -50%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  filter: drop-shadow(0 0 22px rgb(255 170 80 / 0.22));
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .desk {
+    left: 60%;
+    top: 85%;
+    width: 40%;
+  }
+}
+.desk.is-dragging {
+  cursor: grabbing;
+}
+.desk svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.desk figcaption {
+  margin-top: -6%;
+  color: rgb(255 226 170 / 0.8);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+}
+.desk figcaption b {
+  color: #fff;
+}
+.desk :is(path, line) {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.desk .o {
+  stroke: #120d07;
+  stroke-width: calc(3px * var(--k));
+}
+.desk .o-thin {
+  fill: none;
+  stroke: #120d07;
+  stroke-width: calc(3px * var(--k));
+}
+.desk .d {
+  fill: none;
+  stroke: #120d07;
+  stroke-width: calc(2px * var(--k));
+}
+.desk .k {
+  stroke: #120d07;
+  stroke-width: calc(2px * var(--k));
+}
+.desk .dash {
+  fill: none;
+  stroke: #120d07;
+  stroke-width: calc(1.6px * var(--k));
+  stroke-dasharray: 5 4;
+}
+.desk .ink {
+  fill: #120d07;
+}
+.desk .shadow {
+  opacity: 0.55;
+}
+.desk .paper {
+  fill: #f6ead2;
+}
+.desk .g1 {
+  fill: #d9c29a;
+}
+.desk .g2 {
+  fill: #b7976a;
+}
+.desk .card {
+  fill: #fafb03;
+}
+.desk .burst {
+  opacity: 0;
+}
+.desk .burst line {
+  stroke: #ffd27a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage,
+  .lamp,
+  .hero-rain {
+    animation: none;
+  }
+}

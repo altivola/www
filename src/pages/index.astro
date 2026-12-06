@@ -78,39 +78,64 @@ const field =
     />
   </head>
   <body class="font-sans antialiased">
+    <header class="hero">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="hero-stage wide">
+          <img src="/hero/studio-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+          <span class="lamp" style="--x: 82.5%; --y: 25%"></span>
+        </div>
+        <div class="hero-stage tall">
+          <img src="/hero/studio-tall.webp" alt="" width="941" height="1672" />
+          <span class="lamp" style="--x: 31%; --y: 66%"></span>
+        </div>
+        <div class="hero-rain"></div>
+        <div class="hero-shade"></div>
+      </div>
+      <div class="hero-anchor">
+            <figure class="desk" data-desk>
+            <svg viewBox="0 70 290 290" role="img" aria-label="Kotak Altivola mengirim kartu produk satu per satu ke kotak kiriman"></svg>
+            <figcaption>Lagi dikirim: <b data-product>altivola-db</b></figcaption>
+          </figure>
+      </div>
+      <div class="relative mx-auto flex min-h-[100svh] max-w-[1280px] flex-col px-4 sm:px-6">
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
+          <a href="/" class="flex items-center gap-2.5 font-semibold">
+            <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
+            Altivola
+          </a>
+          <div class="ml-auto flex flex-wrap gap-6 text-sm text-fg/75">
+            <a href="#produk" class="hover:text-accent">Produk</a>
+            <a href="#custom" class="hover:text-accent">Punya ide?</a>
+            <a href="https://github.com/altivola" class="hover:text-accent">GitHub</a>
+            <a href="/dukung" class="hover:text-accent">Dukung</a>
+          </div>
+        </nav>
+
+        <div class="hero-body">
+          <section class="flex max-w-[760px] flex-col items-start gap-7">
+            <p class="hero-kicker">Studio software kecil dari Indonesia</p>
+            <h1 class="font-display text-[clamp(40px,5.2vw,70px)] leading-[1.04] font-bold tracking-[-0.03em]">
+              Biar urusan digital kamu <span class="rounded-lg bg-accent px-2.5 text-bg">beres sendiri.</span>
+            </h1>
+            <p class="max-w-[560px] text-lg leading-relaxed text-fg/80 sm:text-[19px]">
+              Alat digital yang gampang dipakai siapa aja, dibikin satu per satu di meja ini. Sebagian besar gratis.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="#produk" class="rounded-[10px] bg-accent px-5.5 py-3.5 text-[15px] font-semibold text-bg hover:opacity-90"
+                >Lihat produk</a
+              >
+              <a href="#custom" class="rounded-[10px] border border-fg/30 px-5.5 py-3.5 text-[15px] backdrop-blur-sm hover:border-accent"
+                >Punya ide sendiri?</a
+              >
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </header>
+
     <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
-      <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-5">
-        <a href="/" class="flex items-center gap-2.5 font-semibold">
-          <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
-          Altivola
-        </a>
-        <div class="ml-auto flex flex-wrap gap-6 text-sm text-muted">
-          <a href="#produk" class="hover:text-accent">Produk</a>
-          <a href="#custom" class="hover:text-accent">Punya ide?</a>
-          <a href="https://github.com/altivola" class="hover:text-accent">GitHub</a>
-          <a href="/dukung" class="hover:text-accent">Dukung</a>
-        </div>
-      </nav>
-
-      <section class="flex flex-col items-start gap-7 pt-20 pb-20 sm:pt-28 sm:pb-24">
-        <h1
-          class="max-w-[880px] font-display text-[clamp(40px,6vw,76px)] leading-[1.04] font-bold tracking-[-0.03em]"
-        >
-          Biar urusan digital kamu <span class="rounded-lg bg-accent px-2.5 text-bg">beres sendiri.</span>
-        </h1>
-        <p class="max-w-[620px] text-lg leading-relaxed text-muted sm:text-[19px]">
-          Studio software kecil dari Indonesia, bikin alat digital yang gampang dipakai siapa aja.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#produk" class="rounded-[10px] bg-accent px-5.5 py-3.5 text-[15px] font-semibold text-bg hover:opacity-90"
-            >Lihat produk</a
-          >
-          <a href="#custom" class="rounded-[10px] border border-field px-5.5 py-3.5 text-[15px] hover:border-accent"
-            >Punya ide sendiri?</a
-          >
-        </div>
-      </section>
-
+      <div class="pt-20"></div>
       <section id="produk" class="flex scroll-mt-6 flex-col gap-6 pb-24">
         <h2 class="font-display text-[32px] font-bold tracking-[-0.02em]">Produk</h2>
         <div class="grid gap-5 md:grid-cols-2">
@@ -267,6 +292,89 @@ const field =
     </div>
 
     <script>
+      import { build, LOOP, MB, products, still, view } from '../iso/crate'
+
+      // The desk scene: loops while on screen, scrolling nudges it, dragging sideways scrubs it,
+      // and a tap sends the next card right away.
+      const figure = document.querySelector<HTMLElement>('[data-desk]')
+      const svg = figure?.querySelector('svg')
+      const label = figure?.querySelector<HTMLElement>('[data-product]')
+      if (figure && svg) {
+        const size = view[2]
+        let ppu = 1
+        const measure = () => {
+          const width = figure.getBoundingClientRect().width || 380
+          figure.style.setProperty('--k', String(width / 380))
+          ppu = width / size
+        }
+        measure()
+        new ResizeObserver(measure).observe(figure)
+        const render = build(svg, (i) => {
+          if (label) label.textContent = products[i] ?? ''
+        })
+        let time = still
+        render(time, 0, ppu)
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          MB.enabled = false
+        } else {
+          let frame = 0
+          let last = 0
+          let held = false
+          let pending = 0
+          const tick = (now: number) => {
+            const dt = last ? Math.min(1 / 24, Math.max(1 / 240, (now - last) / 1000)) : 1 / 60
+            last = now
+            const step = (held ? 0 : dt) + pending
+            pending = 0
+            time += step
+            render(time, (MB.shutter / 360) * Math.min(Math.abs(step), 1 / 12), ppu)
+            frame = requestAnimationFrame(tick)
+          }
+          new IntersectionObserver(([entry]) => {
+            cancelAnimationFrame(frame)
+            if (entry?.isIntersecting) {
+              last = 0
+              frame = requestAnimationFrame(tick)
+            }
+          }).observe(figure)
+          let lastScroll = scrollY
+          addEventListener(
+            'scroll',
+            () => {
+              const delta = scrollY - lastScroll
+              lastScroll = scrollY
+              pending += Math.max(-0.25, Math.min(0.25, delta / 900))
+            },
+            { passive: true },
+          )
+          let startX = 0
+          let lastX = 0
+          let dragging = false
+          figure.addEventListener('pointerdown', (e) => {
+            dragging = true
+            held = true
+            startX = lastX = e.clientX
+            figure.setPointerCapture(e.pointerId)
+            figure.classList.add('is-dragging')
+          })
+          figure.addEventListener('pointermove', (e) => {
+            if (!dragging) return
+            pending += ((e.clientX - lastX) / (figure.getBoundingClientRect().width || 1)) * 2.4
+            lastX = e.clientX
+          })
+          const up = (e: PointerEvent) => {
+            if (!dragging) return
+            dragging = false
+            held = false
+            figure.classList.remove('is-dragging')
+            // A tap skips to the start of the next card.
+            if (Math.abs(e.clientX - startX) < 6) time = (Math.floor(time / LOOP) + 1) * LOOP
+          }
+          figure.addEventListener('pointerup', up)
+          figure.addEventListener('pointercancel', up)
+        }
+      }
+
       // Both forms post JSON to the Worker and show the result in their [data-status] line.
       for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')) {
         const status = form.closest('section')?.querySelector<HTMLElement>('[data-status]')
