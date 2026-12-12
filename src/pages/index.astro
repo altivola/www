@@ -54,6 +54,9 @@ const productIdeas = [
 const title = 'Altivola: biar urusan digital kamu beres sendiri'
 const description =
   'Studio software kecil dari Indonesia. Coba ekstensi Codex buat VS Code, aplikasi database gratis, undangan nikah online, dan aplikasi buat bikin website.'
+// Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
+const url = new URL('/', Astro.site).href
+const image = new URL('/og.jpg', Astro.site).href
 
 const field =
   'w-full rounded-xl border border-field bg-bg px-4 py-3.5 text-base text-fg placeholder:text-faint focus:border-accent focus:outline-none'
@@ -68,6 +71,16 @@ const field =
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Altivola" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={url} />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
