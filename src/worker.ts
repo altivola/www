@@ -3,10 +3,32 @@
 interface Env {
   ASSETS: Fetcher
   DB: D1Database
+  /** An ntfy topic URL (https://ntfy.sh/<topic>) that gets a short alert for each new idea or subscriber. */
+  OWNER_ALERT_URL?: string
 }
 
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+
+/**
+ * Tells the owner something arrived. The alert says what kind only, never what the visitor wrote, because it
+ * passes through a third party. Best effort: the entry is already saved, so a failed alert is only logged.
+ */
+async function alertOwner(env: Env, message: string) {
+  if (!env.OWNER_ALERT_URL) return
+  try {
+    const target = new URL(env.OWNER_ALERT_URL)
+    const topic = target.pathname.replaceAll('/', '')
+    if (!topic) return
+    const res = await fetch(target.origin, {
+      method: 'POST',
+      body: JSON.stringify({ topic, title: 'Altivola www', message, tags: ['bell'] }),
+    })
+    if (!res.ok) console.error(`owner alert failed with status ${res.status}`)
+  } catch (error) {
+    console.error('owner alert failed', error)
+  }
+}
 
 /** Trimmed string, or null when empty or too long. */
 function text(value: unknown, max: number): string | null {
@@ -29,7 +51,7 @@ async function readBody(req: Request): Promise<Record<string, unknown> | null> {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(req.url)
 
     if (pathname === '/api/idea') {
@@ -42,6 +64,7 @@ export default {
       const name = text(body.name, 200)
       if (!idea || !contact) return json(400, { error: 'Ide sama kontaknya diisi dulu ya.' })
       await env.DB.prepare('insert into ideas (idea, name, contact) values (?, ?, ?)').bind(idea, name, contact).run()
+      ctx.waitUntil(alertOwner(env, 'Ide baru masuk dari form di www.'))
       return json(200, { ok: true })
     }
 
@@ -52,9 +75,11 @@ export default {
       const email = text(body.email, 200)?.toLowerCase()
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
         return json(400, { error: 'Email-nya kayaknya belum bener, cek lagi ya.' })
-      await env.DB.prepare('insert into subscribers (email) values (?) on conflict (email) do nothing')
+      const saved = await env.DB.prepare('insert into subscribers (email) values (?) on conflict (email) do nothing')
         .bind(email)
         .run()
+      // An email that was already on the list is not news.
+      if (saved.meta.changes > 0) ctx.waitUntil(alertOwner(env, 'Ada yang baru daftar buat dikabarin produk baru.'))
       return json(200, { ok: true })
     }
 

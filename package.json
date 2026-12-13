@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro build && wrangler dev",
     "check": "biome check . && tsc --noEmit",
-    "deploy": "wrangler d1 migrations apply www --remote && wrangler deploy",
+    "deploy": "wrangler d1 migrations apply www --remote && wrangler deploy ${SECRETS_FILE:+--secrets-file \"$SECRETS_FILE\"}",
     "leads": "wrangler d1 execute www --remote --command \"select created_at, contact, name, idea from ideas order by id desc limit 50\"",
     "subscribers": "wrangler d1 execute www --remote --command \"select created_at, email from subscribers order by id desc\""
   },

@@ -27,9 +27,13 @@ pnpm subscribers   # every email on the list
 
 Both need `wrangler login` with the Altivola Cloudflare account.
 
+## Alerts
+
+A new idea or subscriber sends a short alert to an ntfy topic, so the entries do not sit unread. The alert only says what kind of entry arrived, never what the visitor wrote. The topic URL is the Worker secret `OWNER_ALERT_URL`: it lives in `www/prod.env` in the private secrets repo, and the deploy uploads it. Subscribe to the topic in the ntfy app on your phone. Without the secret there are no alerts.
+
 ## Deploy
 
-Pushing to `main` applies new files in `migrations/` to D1 and deploys the Worker through GitHub Actions (repo variable `DEPLOY=cloudflare`, tokens from `altivola/secrets` `ci.env`).
+Pushing to `main` applies new files in `migrations/` to D1 and deploys the Worker through GitHub Actions (repo variable `DEPLOY=cloudflare`, tokens from `altivola/secrets` `ci.env`, Worker secrets from `www/prod.env`). Changing `www/prod.env` in the secrets repo starts the same job.
 
 The entries can also be browsed in altivola-db (v0.2.3 or later) as the connection `personal/www/prod`.
 
