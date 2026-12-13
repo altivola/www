@@ -1,0 +1,11 @@
+# Headers for every page and file the Worker serves from dist. They do not apply to the Worker's own answers
+# (the two forms), which set what they need in src/worker.ts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Built files have a hash in their name, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -27,6 +27,10 @@ pnpm subscribers   # every email on the list
 
 Both need `wrangler login` with the Altivola Cloudflare account.
 
+## Headers and 404
+
+`public/_headers` sets the security headers for every page and file, and a long cache for the hashed files in `_astro/`. They apply to files only, not to the Worker's own answers (the two forms set theirs in `src/worker.ts`). Unknown paths answer 404 with `src/pages/404.astro`.
+
 ## Alerts
 
 A new idea or subscriber is emailed to the owner through Resend, so the entries do not sit unread. An idea mail has Reply-To set to the visitor's email, or a WhatsApp link when they left a phone number. At most 10 alert emails go out per hour for each form. The Worker secrets `RESEND_API_KEY` and `OWNER_ALERT_EMAIL` live in `www/prod.env` in the private secrets repo, and the deploy uploads them. With Resend's test sender (`onboarding@resend.dev`) `OWNER_ALERT_EMAIL` must be the email of the Resend account. Without both secrets there are no alerts.

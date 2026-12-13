@@ -10,7 +10,10 @@ interface Env {
 }
 
 const json = (status: number, body: object) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' },
+  })
 
 /** Alert emails per hour per form, so a flood of entries cannot flood the owner's inbox or the Resend quota. */
 const alertsPerHour = 10

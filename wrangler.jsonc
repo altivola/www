@@ -5,8 +5,14 @@
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  // The Astro build is plain static files. The Worker only handles the two forms.
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // The Astro build is plain static files. The Worker only handles the two forms. Unknown paths answer 404
+  // with dist/404.html (from src/pages/404.astro). Headers for the files are in public/_headers.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",
