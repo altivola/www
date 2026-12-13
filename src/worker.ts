@@ -3,30 +3,55 @@
 interface Env {
   ASSETS: Fetcher
   DB: D1Database
-  /** An ntfy topic URL (https://ntfy.sh/<topic>) that gets a short alert for each new idea or subscriber. */
-  OWNER_ALERT_URL?: string
+  /** Entries are emailed to OWNER_ALERT_EMAIL through Resend. Both must be set, or there are no alerts. */
+  RESEND_API_KEY?: string
+  /** With Resend's test sender (onboarding@resend.dev) this must be the email of the Resend account. */
+  OWNER_ALERT_EMAIL?: string
 }
 
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
 
+/** Alert emails per hour per form, so a flood of entries cannot flood the owner's inbox or the Resend quota. */
+const alertsPerHour = 10
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/** A WhatsApp chat link for a phone number written the Indonesian way (0812...) or with a country code, else null. */
+function whatsappLink(contact: string) {
+  if (contact.includes('@')) return null
+  const digits = contact.replace(/[\s().-]/g, '').replace(/^\+/, '')
+  if (!/^\d{9,15}$/.test(digits)) return null
+  return `https://wa.me/${digits.startsWith('0') ? `62${digits.slice(1)}` : digits}`
+}
+
 /**
- * Tells the owner something arrived. The alert says what kind only, never what the visitor wrote, because it
- * passes through a third party. Best effort: the entry is already saved, so a failed alert is only logged.
+ * Emails the owner a new entry. Best effort: the entry is already saved, so a failed alert is only logged,
+ * and the log carries the status, never what the visitor wrote.
  */
-async function alertOwner(env: Env, message: string) {
-  if (!env.OWNER_ALERT_URL) return
+async function alertOwner(env: Env, table: 'ideas' | 'subscribers', subject: string, text: string, replyTo?: string) {
+  if (!env.RESEND_API_KEY || !env.OWNER_ALERT_EMAIL) return
   try {
-    const target = new URL(env.OWNER_ALERT_URL)
-    const topic = target.pathname.replaceAll('/', '')
-    if (!topic) return
-    const res = await fetch(target.origin, {
+    const recent = await env.DB.prepare(
+      `select count(*) as total from ${table} where created_at > datetime('now', '-1 hour')`,
+    ).first<{
+      total: number
+    }>()
+    if ((recent?.total ?? 0) > alertsPerHour) return
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      body: JSON.stringify({ topic, title: 'Altivola www', message, tags: ['bell'] }),
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Altivola www <onboarding@resend.dev>',
+        to: [env.OWNER_ALERT_EMAIL],
+        subject,
+        text,
+        ...(replyTo ? { reply_to: [replyTo] } : {}),
+      }),
     })
     if (!res.ok) console.error(`owner alert failed with status ${res.status}`)
   } catch (error) {
-    console.error('owner alert failed', error)
+    console.error('owner alert failed', error instanceof Error ? error.name : 'unknown')
   }
 }
 
@@ -64,7 +89,24 @@ export default {
       const name = text(body.name, 200)
       if (!idea || !contact) return json(400, { error: 'Ide sama kontaknya diisi dulu ya.' })
       await env.DB.prepare('insert into ideas (idea, name, contact) values (?, ?, ?)').bind(idea, name, contact).run()
-      ctx.waitUntil(alertOwner(env, 'Ide baru masuk dari form di www.'))
+      const whatsapp = whatsappLink(contact)
+      ctx.waitUntil(
+        alertOwner(
+          env,
+          'ideas',
+          'Altivola www: ide baru',
+          [
+            'Ide baru dari form di www.altivola.workers.dev.',
+            '',
+            `Nama: ${name ?? '-'}`,
+            `Kontak: ${contact}`,
+            ...(whatsapp ? [`WhatsApp: ${whatsapp}`] : []),
+            '',
+            idea,
+          ].join('\n'),
+          emailPattern.test(contact) ? contact : undefined,
+        ),
+      )
       return json(200, { ok: true })
     }
 
@@ -79,7 +121,16 @@ export default {
         .bind(email)
         .run()
       // An email that was already on the list is not news.
-      if (saved.meta.changes > 0) ctx.waitUntil(alertOwner(env, 'Ada yang baru daftar buat dikabarin produk baru.'))
+      if (saved.meta.changes > 0) {
+        ctx.waitUntil(
+          alertOwner(
+            env,
+            'subscribers',
+            'Altivola www: pendaftar baru',
+            `Ada yang baru daftar buat dikabarin produk baru.\n\nEmail: ${email}`,
+          ),
+        )
+      }
       return json(200, { ok: true })
     }
 

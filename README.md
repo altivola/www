@@ -29,7 +29,7 @@ Both need `wrangler login` with the Altivola Cloudflare account.
 
 ## Alerts
 
-A new idea or subscriber sends a short alert to an ntfy topic, so the entries do not sit unread. The alert only says what kind of entry arrived, never what the visitor wrote. The topic URL is the Worker secret `OWNER_ALERT_URL`: it lives in `www/prod.env` in the private secrets repo, and the deploy uploads it. Subscribe to the topic in the ntfy app on your phone. Without the secret there are no alerts.
+A new idea or subscriber is emailed to the owner through Resend, so the entries do not sit unread. An idea mail has Reply-To set to the visitor's email, or a WhatsApp link when they left a phone number. At most 10 alert emails go out per hour for each form. The Worker secrets `RESEND_API_KEY` and `OWNER_ALERT_EMAIL` live in `www/prod.env` in the private secrets repo, and the deploy uploads them. With Resend's test sender (`onboarding@resend.dev`) `OWNER_ALERT_EMAIL` must be the email of the Resend account. Without both secrets there are no alerts.
 
 ## Deploy
 
