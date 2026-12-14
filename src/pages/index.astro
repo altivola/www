@@ -3,7 +3,7 @@ import '../styles/global.css'
 
 const availableProducts = [
   {
-    name: 'Codex for VS Code by Altivola',
+    name: 'Codex for VS Code by Pinguin Charming',
     text: 'Pakai Codex CLI langsung di tab editor VS Code. Buka beberapa chat sekaligus dan lanjutkan sesi lama lewat Session Manager.',
     image: '/products/codex-for-vscode.webp',
     imageAlt: 'Chat Codex di tab editor VS Code dengan daftar sesi di sidebar',
@@ -11,26 +11,26 @@ const availableProducts = [
     cta: 'Install di VS Code',
   },
   {
-    name: 'altivola-db',
+    name: 'Pichy DB',
     text: 'Aplikasi database gratis buat Mac dengan Apple Silicon dan Windows x64. Ada database contoh buat langsung dicoba, dan bisa dipakai bareng agent AI lewat MCP.',
     image: '/products/altivola-db.webp',
-    imageAlt: 'Tampilan editor SQL dan hasil kueri di altivola-db',
-    href: 'https://github.com/altivola/altivola-db#download',
+    imageAlt: 'Tampilan editor SQL dan hasil kueri di Pichy DB',
+    href: 'https://github.com/pinguincharming/pichy-db#download',
     cta: 'Download gratis',
   },
   {
-    name: 'Titip Undang',
+    name: 'Pichy Wedding',
     text: 'Undangan nikah online gratis, dengan link khusus buat tiap tamu. Draf bisa dibikin tanpa akun, tapi buat nyimpen dan bagiin undangannya perlu login. Ada RSVP, check-in lewat QR, photobooth, dan kamera digital sekali pakai.',
     image: '/products/titip-undang.webp',
-    imageAlt: 'Beranda Titip Undang dengan judul Akhirnya, nikah! dan ilustrasi para tamu',
+    imageAlt: 'Beranda Pichy Wedding dengan judul Akhirnya, nikah! dan ilustrasi para tamu',
     href: 'https://wedding.altivola.workers.dev',
     cta: 'Buka website',
   },
   {
-    name: 'Altivola Sites',
+    name: 'Pichy Sites',
     text: 'Bikin website dari template atau halaman kosong. Atur bagian dan fotonya, cek tampilan, lalu terbitkan dan bagikan linknya.',
     image: '/products/altivola-sites.webp',
-    imageAlt: 'Beranda Altivola Sites dengan pratinjau template interaktif Salah Belok',
+    imageAlt: 'Beranda Pichy Sites dengan pratinjau template interaktif Salah Belok',
     href: 'https://sites.altivola.workers.dev/demo',
     cta: 'Coba demo Salah Belok',
   },
@@ -51,7 +51,7 @@ const productIdeas = [
   },
 ]
 
-const title = 'Altivola: biar urusan digital kamu beres sendiri'
+const title = 'Pinguin Charming: biar urusan digital kamu beres sendiri'
 const description =
   'Studio software kecil dari Indonesia. Coba ekstensi Codex buat VS Code, aplikasi database gratis, undangan nikah online, dan aplikasi buat bikin website.'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
@@ -72,7 +72,7 @@ const field =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Altivola" />
+    <meta property="og:site_name" content="Pinguin Charming" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
@@ -106,20 +106,20 @@ const field =
       </div>
       <div class="hero-anchor">
             <figure class="desk" data-desk>
-            <svg viewBox="0 70 290 290" role="img" aria-label="Kotak Altivola mengirim kartu produk satu per satu ke kotak kiriman"></svg>
-            <figcaption>Lagi dikirim: <b data-product>altivola-db</b></figcaption>
+            <svg viewBox="0 70 290 290" role="img" aria-label="Kotak Pinguin Charming mengirim kartu produk satu per satu ke kotak kiriman"></svg>
+            <figcaption>Lagi dikirim: <b data-product>Pichy DB</b></figcaption>
           </figure>
       </div>
       <div class="relative mx-auto flex min-h-[100svh] max-w-[1280px] flex-col px-4 sm:px-6">
         <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
           <a href="/" class="flex items-center gap-2.5 font-semibold">
             <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
-            Altivola
+            Pinguin Charming
           </a>
           <div class="ml-auto flex flex-wrap gap-6 text-sm text-fg/75">
             <a href="#produk" class="hover:text-accent">Produk</a>
             <a href="#custom" class="hover:text-accent">Punya ide?</a>
-            <a href="https://github.com/altivola" class="hover:text-accent">GitHub</a>
+            <a href="https://github.com/pinguincharming" class="hover:text-accent">GitHub</a>
             <a href="/dukung" class="hover:text-accent">Dukung</a>
           </div>
         </nav>
@@ -293,13 +293,13 @@ const field =
 
       <footer class="flex flex-wrap justify-between gap-4 border-t border-line pt-7 pb-10 text-[13px] text-faint">
         <span
-          >© 2026 Altivola, dibikin oleh <a href="https://jabbar-hafizh.github.io/" class="hover:text-accent"
+          >© 2026 Pinguin Charming, dibikin oleh <a href="https://jabbar-hafizh.github.io/" class="hover:text-accent"
             >Abdul Jabbar Hafizh</a
           ></span
         >
         <span class="flex gap-5">
-          <a href="/dukung" class="hover:text-accent">Dukung Altivola</a>
-          <a href="https://github.com/altivola" class="hover:text-accent">github.com/altivola</a>
+          <a href="/dukung" class="hover:text-accent">Dukung Pinguin Charming</a>
+          <a href="https://github.com/pinguincharming" class="hover:text-accent">github.com/pinguincharming</a>
         </span>
       </footer>
     </div>

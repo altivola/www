@@ -1,6 +1,6 @@
 # www
 
-The Altivola website: https://www.altivola.workers.dev
+The Pinguin Charming website: https://www.altivola.workers.dev
 
 One static page built with Astro and Tailwind, served by a Cloudflare Worker. The Worker also stores the two forms on the page in a D1 database:
 
@@ -25,7 +25,7 @@ pnpm leads         # latest 50 ideas
 pnpm subscribers   # every email on the list
 ```
 
-Both need `wrangler login` with the Altivola Cloudflare account.
+Both need `wrangler login` with the Cloudflare account that owns altivola.workers.dev.
 
 ## Headers and 404
 
@@ -37,9 +37,9 @@ A new idea or subscriber is emailed to the owner through Resend, so the entries 
 
 ## Deploy
 
-Pushing to `main` applies new files in `migrations/` to D1 and deploys the Worker through GitHub Actions (repo variable `DEPLOY=cloudflare`, tokens from `altivola/secrets` `ci.env`, Worker secrets from `www/prod.env`). Changing `www/prod.env` in the secrets repo starts the same job.
+Pushing to `main` applies new files in `migrations/` to D1 and deploys the Worker through GitHub Actions (repo variable `DEPLOY=cloudflare`, tokens from `pinguincharming/secrets` `ci.env`, Worker secrets from `www/prod.env`). Changing `www/prod.env` in the secrets repo starts the same job.
 
-The entries can also be browsed in altivola-db (v0.2.3 or later) as the connection `personal/www/prod`.
+The entries can also be browsed in Pichy DB (v0.2.3 or later) as the connection `personal/www/prod`.
 
 ## License
 

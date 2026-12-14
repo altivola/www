@@ -1,5 +1,5 @@
-// The hero scene: the Altivola crate pops one product card at a time and it hops into the
-// shipping box. Built on engine.ts (same engine as the Titip Undang homepage).
+// The hero scene: the Pinguin Charming crate pops one product card at a time and it hops into the
+// shipping box. Built on engine.ts (same engine as the Pichy Wedding homepage).
 import {
   box,
   clipAbove,
@@ -19,7 +19,7 @@ import {
   v,
 } from './engine'
 
-export const products = ['altivola-db', 'Titip Undang', 'Codex for VS Code', 'Altivola Sites'] as const
+export const products = ['Pichy DB', 'Pichy Wedding', 'Codex for VS Code', 'Pichy Sites'] as const
 
 const LOOP = 2.8
 const tau = Math.PI * 2
@@ -305,7 +305,7 @@ export const still = 1.4
 export function build(svg: SVGSVGElement, onProduct: (index: number) => void) {
   const P = projector([24, 236])
   const back = el('g', {}, svg)
-  // Altivola crate with the brand mark on its front.
+  // Pinguin Charming crate with the brand mark on its front.
   staticBlock(P, [0, 0, 0, 84, 64, 46], back)
   front(
     P,

@@ -45,7 +45,7 @@ async function alertOwner(env: Env, table: 'ideas' | 'subscribers', subject: str
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: 'Altivola www <onboarding@resend.dev>',
+        from: 'Pinguin Charming www <onboarding@resend.dev>',
         to: [env.OWNER_ALERT_EMAIL],
         subject,
         text,
@@ -97,7 +97,7 @@ export default {
         alertOwner(
           env,
           'ideas',
-          'Altivola www: ide baru',
+          'Pinguin Charming www: ide baru',
           [
             'Ide baru dari form di www.altivola.workers.dev.',
             '',
@@ -129,7 +129,7 @@ export default {
           alertOwner(
             env,
             'subscribers',
-            'Altivola www: pendaftar baru',
+            'Pinguin Charming www: pendaftar baru',
             `Ada yang baru daftar buat dikabarin produk baru.\n\nEmail: ${email}`,
           ),
         )
