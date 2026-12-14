@@ -3,14 +3,6 @@ import '../styles/global.css'
 
 const availableProducts = [
   {
-    name: 'Codex for VS Code by Pinguin Charming',
-    text: 'Pakai Codex CLI langsung di tab editor VS Code. Buka beberapa chat sekaligus dan lanjutkan sesi lama lewat Session Manager.',
-    image: '/products/codex-for-vscode.webp',
-    imageAlt: 'Chat Codex di tab editor VS Code dengan daftar sesi di sidebar',
-    href: 'https://marketplace.visualstudio.com/items?itemName=altivola.codex-for-vscode',
-    cta: 'Install di VS Code',
-  },
-  {
     name: 'Pichy DB',
     text: 'Aplikasi database gratis buat Mac dengan Apple Silicon dan Windows x64. Ada database contoh buat langsung dicoba, dan bisa dipakai bareng agent AI lewat MCP.',
     image: '/products/altivola-db.webp',
@@ -25,14 +17,6 @@ const availableProducts = [
     imageAlt: 'Beranda Pichy Wedding dengan judul Akhirnya, nikah! dan ilustrasi para tamu',
     href: 'https://wedding.altivola.workers.dev',
     cta: 'Buka website',
-  },
-  {
-    name: 'Pichy Sites',
-    text: 'Bikin website dari template atau halaman kosong. Atur bagian dan fotonya, cek tampilan, lalu terbitkan dan bagikan linknya.',
-    image: '/products/altivola-sites.webp',
-    imageAlt: 'Beranda Pichy Sites dengan pratinjau template interaktif Salah Belok',
-    href: 'https://sites.altivola.workers.dev/demo',
-    cta: 'Coba demo Salah Belok',
   },
 ]
 
@@ -53,7 +37,7 @@ const productIdeas = [
 
 const title = 'Pinguin Charming: biar urusan digital kamu beres sendiri'
 const description =
-  'Studio software kecil dari Indonesia. Coba ekstensi Codex buat VS Code, aplikasi database gratis, undangan nikah online, dan aplikasi buat bikin website.'
+  'Studio software kecil dari Indonesia. Coba aplikasi database gratis dan undangan nikah online.'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
 const url = new URL('/', Astro.site).href
 const image = new URL('/og.jpg', Astro.site).href

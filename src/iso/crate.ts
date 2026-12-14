@@ -19,7 +19,7 @@ import {
   v,
 } from './engine'
 
-export const products = ['Pichy DB', 'Pichy Wedding', 'Codex for VS Code', 'Pichy Sites'] as const
+export const products = ['Pichy DB', 'Pichy Wedding'] as const
 
 const LOOP = 2.8
 const tau = Math.PI * 2
@@ -96,78 +96,6 @@ const glyphs: Mark[][] = [
       cls: 'd',
     },
     { pts: heart(0, -15, 6), close: true, cls: 'k ink' },
-  ],
-  [
-    {
-      pts: [
-        [-6, 14],
-        [-15, 4],
-        [-6, -6],
-      ],
-      cls: 'o-thin',
-    },
-    {
-      pts: [
-        [6, 14],
-        [15, 4],
-        [6, -6],
-      ],
-      cls: 'o-thin',
-    },
-    {
-      pts: [
-        [3, 16],
-        [-3, -8],
-      ],
-      cls: 'o-thin',
-    },
-    {
-      pts: [
-        [-12, -18],
-        [12, -18],
-      ],
-      cls: 'd',
-    },
-  ],
-  [
-    {
-      pts: [
-        [-16, 16],
-        [16, 16],
-        [16, -8],
-        [-16, -8],
-      ],
-      close: true,
-      cls: 'k paper',
-    },
-    {
-      pts: [
-        [-16, 10],
-        [16, 10],
-      ],
-      cls: 'd',
-    },
-    {
-      pts: [
-        [-12, 4],
-        [4, 4],
-      ],
-      cls: 'd',
-    },
-    {
-      pts: [
-        [-12, -1],
-        [10, -1],
-      ],
-      cls: 'd',
-    },
-    {
-      pts: [
-        [-12, -18],
-        [12, -18],
-      ],
-      cls: 'd',
-    },
   ],
 ]
 
