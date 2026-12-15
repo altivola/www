@@ -235,6 +235,32 @@ body {
 .desk .card {
   fill: #fafb03;
 }
+.desk .beak {
+  fill: #f0963c;
+}
+/* Pichy watches the crates from the desk, next to the scene. */
+.pichy-watch {
+  position: absolute;
+  left: 57.5%;
+  top: 65%;
+  width: 6.6%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45)) drop-shadow(0 0 18px rgb(255 170 80 / 0.18));
+  transform-origin: 50% 100%;
+  animation: pichy-bob 3.2s ease-in-out infinite;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .pichy-watch {
+    left: 30%;
+    top: 84%;
+    width: 15%;
+  }
+}
+@keyframes pichy-bob {
+  50% {
+    transform: rotate(-3deg) translateY(-2%);
+  }
+}
 .desk .burst {
   opacity: 0;
 }
@@ -245,7 +271,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-stage,
   .lamp,
-  .hero-rain {
+  .hero-rain,
+  .pichy-watch {
     animation: none;
   }
 }

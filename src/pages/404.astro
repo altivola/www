@@ -12,7 +12,9 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
     <title>{title}</title>
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0a0a0a" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,9 +25,10 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
   <body class="font-sans antialiased">
     <main class="mx-auto flex min-h-[100svh] max-w-[720px] flex-col justify-center gap-6 px-6 py-12">
       <a href="/" class="flex items-center gap-2.5 font-semibold">
-        <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
+        <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
         Pinguin Charming
       </a>
+      <img src="/pichy/mata-belo.webp" alt="Pichy, maskot pinguin, kaget" width="360" height="582" class="mt-6 w-[110px]" />
       <p class="text-sm font-semibold tracking-[0.2em] text-muted">404</p>
       <h1 class="font-display text-[clamp(38px,7vw,68px)] leading-[1.2] font-bold tracking-[-0.03em]">
         Halaman <span class="rounded-lg bg-accent px-2.5 text-bg">gak ketemu.</span>

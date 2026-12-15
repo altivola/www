@@ -65,7 +65,9 @@ const field =
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
     <meta name="theme-color" content="#0a0a0a" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -92,11 +94,18 @@ const field =
             <svg viewBox="0 70 290 290" role="img" aria-label="Kotak Pinguin Charming mengirim kartu produk satu per satu ke kotak kiriman"></svg>
             <figcaption>Lagi dikirim: <b data-product>Pichy DB</b></figcaption>
           </figure>
+        <img
+          class="pichy-watch"
+          src="/pichy/mata-belo.webp"
+          alt="Pichy, maskot pinguin Pinguin Charming, nontonin kotak produk dikirim"
+          width="360"
+          height="582"
+        />
       </div>
       <div class="relative mx-auto flex min-h-[100svh] max-w-[1280px] flex-col px-4 sm:px-6">
         <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
           <a href="/" class="flex items-center gap-2.5 font-semibold">
-            <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
+            <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
             Pinguin Charming
           </a>
           <div class="ml-auto flex flex-wrap gap-6 text-sm text-fg/75">

@@ -38,7 +38,9 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
     <meta name="theme-color" content="#06100f" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" as="image" href="/dukung/night-wide.webp" media="(min-aspect-ratio: 1/1)" />
     <link rel="preload" as="image" href="/dukung/night-tall.webp" media="(max-aspect-ratio: 1/1)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,7 +73,7 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     <div class="page">
       <nav class="top">
         <a href="/" class="brand">
-          <span class="grid size-7 place-items-center rounded-[7px] bg-accent font-bold text-bg">a</span>
+          <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
           Pinguin Charming
         </a>
         <a href="/#produk" class="back">Lihat produk</a>

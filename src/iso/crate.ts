@@ -247,23 +247,29 @@ export function build(svg: SVGSVGElement, onProduct: (index: number) => void) {
     back,
     'k card',
   )
-  front(
-    P,
-    -0.2,
-    ring([25, 0, 27], [1, 0, 0], [0, 0, 1], 6, 20).map((p): [number, number] => [p[0], p[2]]),
-    back,
-    'd',
-  )
+  // Pichy's face: two googly eyes of different sizes and a small beak.
+  const dot = (cx: number, cz: number, r: number, cls: string) =>
+    front(
+      P,
+      -0.2,
+      ring([cx, 0, cz], [1, 0, 0], [0, 0, 1], r, 20).map((p): [number, number] => [p[0], p[2]]),
+      back,
+      cls,
+    )
+  dot(20.5, 29, 4.6, 'k paper')
+  dot(30, 30, 5.6, 'k paper')
+  dot(21.5, 30, 1.6, 'ink')
+  dot(31.5, 31.5, 1.8, 'ink')
   front(
     P,
     -0.2,
     [
-      [31, 33],
-      [31, 19],
+      [22.5, 22.5],
+      [28.5, 22.5],
+      [25.5, 18.5],
     ],
     back,
-    'd',
-    false,
+    'k beak',
   )
   front(
     P,
