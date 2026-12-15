@@ -10,7 +10,7 @@
   --color-fg: #fff4e0;
   --color-muted: #aab2cc;
   --color-faint: #8d95b0;
-  --color-accent: #ffc93c;
+  --color-accent: #bfe3f2;
 }
 
 html {
@@ -139,7 +139,7 @@ body {
   padding-bottom: 12vh;
 }
 .hero-kicker {
-  color: #ffc876;
+  color: #bfe3f2;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -179,7 +179,7 @@ body {
 }
 .desk figcaption {
   margin-top: -6%;
-  color: rgb(255 226 170 / 0.8);
+  color: rgb(191 227 242 / 0.85);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-align: center;
@@ -233,7 +233,7 @@ body {
   fill: #b7976a;
 }
 .desk .card {
-  fill: #ffc93c;
+  fill: #bfe3f2;
 }
 .desk .beak {
   fill: #f0963c;
