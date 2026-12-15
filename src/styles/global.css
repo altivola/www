@@ -2,15 +2,15 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --color-bg: #0a0a0a;
-  --color-card: #111111;
-  --color-line: #222222;
-  --color-field: #3a3a3a;
-  --color-fg: #fafafa;
-  --color-muted: #a3a3a3;
-  --color-faint: #8f8f8f;
-  --color-accent: #fafb03;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --color-bg: #141a2e;
+  --color-card: #1c2440;
+  --color-line: #2f385c;
+  --color-field: #48527a;
+  --color-fg: #fff4e0;
+  --color-muted: #aab2cc;
+  --color-faint: #8d95b0;
+  --color-accent: #ffc93c;
 }
 
 html {
@@ -123,13 +123,13 @@ body {
   inset: 0;
   background:
     linear-gradient(90deg, rgb(5 9 10 / 0.88) 0%, rgb(5 9 10 / 0.6) 38%, transparent 62%),
-    linear-gradient(0deg, #0a0a0a 0%, transparent 18%);
+    linear-gradient(0deg, #141a2e 0%, transparent 18%);
 }
 @media (max-aspect-ratio: 1 / 1) {
   .hero-shade {
     background:
       linear-gradient(180deg, rgb(5 9 10 / 0.86) 0%, rgb(5 9 10 / 0.55) 48%, transparent 70%),
-      linear-gradient(0deg, #0a0a0a 0%, transparent 10%);
+      linear-gradient(0deg, #141a2e 0%, transparent 10%);
   }
 }
 .hero-body {
@@ -233,7 +233,7 @@ body {
   fill: #b7976a;
 }
 .desk .card {
-  fill: #fafb03;
+  fill: #ffc93c;
 }
 .desk .beak {
   fill: #f0963c;
