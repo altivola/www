@@ -30,28 +30,6 @@ const availableProducts = [
   },
 ]
 
-const productIdeas = [
-  {
-    name: 'Tim AI',
-    nameEn: 'AI team',
-    english:
-      'A team of AI agents for engineering, marketing and finance. A coordinator plans the work, assigns tasks and checks the results.',
-    text: 'Satu tim AI lengkap, dari engineering, marketing, sampai finance. Ada koordinator yang bikin rencana, bagi tugas, dan ngecek hasilnya sampai beres.',
-  },
-  {
-    name: 'Pantau aplikasi',
-    nameEn: 'App monitoring',
-    english: 'Follow requests through your app, find slow steps and track down errors. Easy to set up.',
-    text: 'Liat tiap request di aplikasi kamu jalan ke mana, mana yang lambat, mana yang error. Pasangnya gampang.',
-  },
-  {
-    name: 'Template dashboard',
-    nameEn: 'Dashboard template',
-    english: 'A clean dashboard with warm colors, ready for your app.',
-    text: 'Tampilan dashboard yang enak dilihat, warnanya hangat dan rapi. Tinggal pakai buat aplikasi kamu.',
-  },
-]
-
 const title = 'Pinguin Charming: biar urusan digital kamu beres sendiri'
 const description = 'Studio software kecil dari Indonesia. Coba aplikasi database gratis dan undangan nikah online.'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
@@ -130,20 +108,6 @@ const field =
                     {product.cta}
                   </a>
                 </div>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="mb-20 border-t border-line pt-6" aria-labelledby="ide-produk">
-        <h2 id="ide-produk" class="mb-5 font-display text-xl font-bold"><span data-en="On the drawing board">Masih ide</span></h2>
-        <div class="grid gap-5 md:grid-cols-3 md:gap-8">
-          {
-            productIdeas.map((product) => (
-              <article>
-                <h3 data-en={product.nameEn} class="mb-1 text-base font-semibold">{product.name}</h3>
-                <p data-en={product.english} class="text-sm leading-relaxed text-muted">{product.text}</p>
               </article>
             ))
           }

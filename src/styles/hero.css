@@ -8,7 +8,7 @@
   --drift: #effaff;
   --glint: #fff;
   --wave: #68b7d2;
-  background: linear-gradient(165deg, #a4d9f8 8%, #def2f7 50%, #fff8ec 75%);
+  background: linear-gradient(165deg, #a4d9f8 8%, #def2f7 50%, #f6f9fb 75%);
   overflow: hidden;
 }
 [data-theme="dark"] .sky {
@@ -116,7 +116,7 @@
   bottom: -0.2em;
   left: 0;
   width: 100%;
-  color: #fff8ec;
+  color: #8fcbe6;
 }
 [data-theme="dark"] .underline-art svg {
   color: #92d7e8;
@@ -170,7 +170,7 @@
   position: absolute;
   top: 5%;
   right: 17%;
-  background: #fff8ec;
+  background: #ffffff;
   color: #1d2440;
   border-radius: 50%;
   width: 56px;

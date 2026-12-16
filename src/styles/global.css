@@ -24,8 +24,8 @@ body {
 
 html[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #fff8ec;
-  --color-card: #fffefa;
+  --color-bg: #f6f9fb;
+  --color-card: #ffffff;
   --color-line: #1d244025;
   --color-field: #79819a;
   --color-fg: #1d2440;

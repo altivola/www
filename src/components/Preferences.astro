@@ -18,7 +18,7 @@ const { title } = Astro.props
     } catch {}
     const meta = document.querySelector('meta[name="theme-color"]')
     root.dataset.theme = theme
-    if (root.dataset.theme === 'light') meta.content = '#fff8ec'
+    if (root.dataset.theme === 'light') meta.content = '#f6f9fb'
   }
 </script>
 <script>
@@ -67,7 +67,7 @@ const { title } = Astro.props
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
     const apply = () => {
       root.dataset.theme = next
-      if(color) color.content = next === 'dark' ? '#101010' : '#fff8ec'
+      if(color) color.content = next === 'dark' ? '#101010' : '#f6f9fb'
       save('pichy.theme',next)
       themeLabel()
     }
