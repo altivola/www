@@ -2,10 +2,11 @@
 
 The Pinguin Charming website: https://www.altivola.workers.dev
 
-One static page built with Astro and Tailwind, served by a Cloudflare Worker. The Worker also stores the two forms on the page in a D1 database:
+Astro and Tailwind power the [product page](https://www.altivola.workers.dev/#produk), support page and privacy notice. A Cloudflare Worker stores product ideas and newsletter subscriptions in D1.
 
-- "Punya ide sendiri?": ideas from people who want something custom, with their WhatsApp or email
-- "Mau jadi yang pertama coba?": emails of people who want to hear about new products
+## Update the Pichy DB card
+
+Edit the Indonesian and English copy in `src/pages/index.astro`. Use sample data for the screenshot in `public/products/pichy-db.webp` and keep its 8:5 aspect ratio. The download button uses the latest GitHub release for supported devices. Other visitors get the [download table](https://github.com/pinguincharming/pichy-db#download).
 
 ## Develop
 
