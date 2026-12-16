@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import Landscape from '../components/Landscape.astro'
+import '../styles/hero.css'
 import Language from '../components/Language.astro'
 import Preferences from '../components/Preferences.astro'
 
@@ -10,14 +12,6 @@ const merchant = 'CHARMING STORE - SOFTWARE'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
 const url = new URL('/dukung/', Astro.site).href
 const image = new URL('/dukung/og.jpg', Astro.site).href
-
-// Small specks of light drifting up from the lantern. Fixed values, so every build looks the same.
-const motes = Array.from({ length: 16 }, (_, i) => ({
-  x: ((i * 37) % 100) - 50,
-  delay: ((i * 0.83) % 7).toFixed(2),
-  duration: (6 + ((i * 1.7) % 5)).toFixed(2),
-  size: 2 + (i % 3),
-}))
 ---
 
 <!doctype html>
@@ -35,58 +29,40 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Gerobak kopi di jalan basah malam hari, dengan lentera menyala dan uap dari teko" />
+    <meta property="og:image:alt" content="Dukung Pinguin Charming lewat QRIS" />
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
-    <Preferences title="Support Pinguin Charming" nightOnly />
+    <Preferences title="Support Pinguin Charming" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/dukung/night-wide.webp" media="(min-aspect-ratio: 1/1)" />
-    <link rel="preload" as="image" href="/dukung/night-tall.webp" media="(max-aspect-ratio: 1/1)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
     />
   </head>
   <body class="font-sans antialiased">
-    <div class="scene" aria-hidden="true">
-      <div class="stage wide">
-        <img src="/dukung/night-wide.webp" alt="" width="1672" height="941" fetchpriority="high" />
-        <span class="glow" style="--x: 70.8%; --y: 35.4%"></span>
-        <span class="motes" style="--x: 70.8%; --y: 33%">
-          {motes.map((m) => <i style={`--dx:${m.x}px;--d:${m.delay}s;--t:${m.duration}s;--s:${m.size}px`} />)}
-        </span>
-      </div>
-      <div class="stage tall">
-        <img src="/dukung/night-tall.webp" alt="" width="941" height="1672" />
-        <span class="glow" style="--x: 44.9%; --y: 67.3%"></span>
-        <span class="motes" style="--x: 44.9%; --y: 66%">
-          {motes.map((m) => <i style={`--dx:${m.x}px;--d:${m.delay}s;--t:${m.duration}s;--s:${m.size}px`} />)}
-        </span>
-      </div>
-      <div class="rain"></div>
-      <div class="shade"></div>
-    </div>
-
-    <div class="page">
-      <nav class="top">
-        <a href="/" class="brand">
-          <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
-          Pinguin Charming
+    <div class="sky support-page">
+      <nav class="site-nav">
+        <a href="/" class="wordmark" aria-label="Pinguin Charming">
+          <img class="day" src="/pichy/logo.webp" alt="Pichy" width="190" height="95"/>
+          <img class="night" src="/pichy/logo-gelap.webp" alt="Pichy" width="190" height="95"/>
         </a>
-        <a href="/#produk" class="back" data-en="Products">Lihat produk</a>
+        <a href="/#produk" class="support pill" data-en="Products">Produk</a>
         <Language />
       </nav>
-
-      <main class="content">
+      <main class="donate">
+        <Landscape />
+        <button type="button" data-switch class="sun" aria-label="Ganti tema">
+          <span class="day">☼</span><span class="night">☾</span>
+        </button>
         <section class="copy">
           <p class="kicker" data-en="Support Pinguin Charming">Dukung Pinguin Charming</p>
           <h1>
-            <span data-en="Buy a coffee,">Traktir kopi,</span><br /><span data-en="keep the lights">biar lampunya</span> <span class="lit"><span data-en="on.">tetap nyala.</span></span>
+            <span data-en="Buy a coffee,">Traktir kopi,</span><br /><span data-en="keep the">biar lampunya</span> <span class="lit"><span data-en="lights on.">tetap nyala.</span></span>
           </h1>
           <p class="lead" data-en="Pinguin Charming products are free. If you find them useful, you can help cover server costs by buying a coffee via QRIS. Any amount is welcome. Contributions are optional and unlock no extra features.">
             Produk Pinguin Charming bisa dipakai gratis. Kalau ada yang kepakai dan kamu mau bantu biaya server, boleh traktir kopi
@@ -101,8 +77,8 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
 
         <figure class="ticket" data-tilt>
           <div class="ticket-head">
-            <span><span data-en="Evening coffee">Kopi malam</span></span>
-            <span>No. 001</span>
+            <span data-en="Coffee fund">Traktir kopi</span>
+            <img class="mascot" src="/pichy/mata-belo.webp" alt="" width="54" height="87" />
           </div>
           <img class="qr" src="/dukung/qris-charming-store.svg" alt={`QRIS ${merchant}`} width="260" height="260" />
           <figcaption>
@@ -123,7 +99,7 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     </div>
 
     <script>
-      // The ticket leans toward the pointer, like paper catching the lantern light.
+      // The ticket leans toward the pointer, keeping the QR readable.
       const ticket = document.querySelector<HTMLElement>('[data-tilt]')
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches
       if (ticket && !still && matchMedia('(hover: hover)').matches) {
@@ -139,375 +115,34 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
 </html>
 
 <style>
-  body {
-    background: #06100f;
-    min-height: 100svh;
-  }
-
-  /* Background: the picture locked to its own shape and scaled to cover, so the lantern glow
-     always sits on the lantern. */
-  .scene {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    z-index: 0;
-  }
-  .stage {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    animation: drift 26s ease-in-out infinite alternate;
-  }
-  .stage.wide {
-    width: max(100vw, calc(100svh * 1672 / 941));
-    aspect-ratio: 1672 / 941;
-  }
-  .stage.tall {
-    display: none;
-    width: max(100vw, calc(100svh * 941 / 1672));
-    aspect-ratio: 941 / 1672;
-  }
-  @media (max-aspect-ratio: 1/1) {
-    .stage.wide {
-      display: none;
-    }
-    .stage.tall {
-      display: block;
-    }
-  }
-  .stage img {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  @keyframes drift {
-    from {
-      scale: 1.03;
-      transform: translate(0.6%, 0.3%);
-    }
-    to {
-      scale: 1.09;
-      transform: translate(-0.8%, -0.6%);
-    }
-  }
-
-  .glow {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: 42vmin;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(255 190 92 / 0.55), rgb(255 150 50 / 0.18) 38%, transparent 68%);
-    mix-blend-mode: screen;
-    animation: flicker 3.2s steps(1) infinite;
-  }
-  @keyframes flicker {
-    0%,
-    100% {
-      opacity: 0.9;
-    }
-    12% {
-      opacity: 1;
-    }
-    19% {
-      opacity: 0.78;
-    }
-    23% {
-      opacity: 0.95;
-    }
-    51% {
-      opacity: 0.85;
-    }
-    56% {
-      opacity: 1;
-    }
-    78% {
-      opacity: 0.82;
-    }
-  }
-
-  .motes {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-  }
-  .motes i {
-    position: absolute;
-    width: var(--s);
-    height: var(--s);
-    border-radius: 50%;
-    background: #ffd27a;
-    box-shadow: 0 0 6px 2px rgb(255 190 92 / 0.6);
-    opacity: 0;
-    animation: rise var(--t) linear var(--d) infinite;
-  }
-  @keyframes rise {
-    0% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    15% {
-      opacity: 0.9;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--dx), -26vmin);
-    }
-  }
-
-  .rain {
-    position: absolute;
-    inset: -20%;
-    background:
-      repeating-linear-gradient(102deg, transparent 0 22px, rgb(190 220 230 / 0.07) 22px 23px, transparent 23px 61px),
-      repeating-linear-gradient(98deg, transparent 0 37px, rgb(190 220 230 / 0.05) 37px 38px, transparent 38px 89px);
-    background-size: 100% 240px, 100% 330px;
-    animation: rain 0.9s linear infinite;
-    mix-blend-mode: screen;
-  }
-  @keyframes rain {
-    to {
-      background-position: -40px 240px, -50px 330px;
-    }
-  }
-
-  .shade {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgb(4 10 10 / 0.86) 0%, rgb(4 10 10 / 0.55) 42%, transparent 70%),
-      radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
-  }
-  @media (max-aspect-ratio: 1/1) {
-    .shade {
-      background:
-        linear-gradient(180deg, rgb(4 10 10 / 0.82) 0%, rgb(4 10 10 / 0.6) 45%, transparent 75%),
-        radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.5) 100%);
-    }
-  }
-
-  .page {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 clamp(18px, 4vw, 44px);
-  }
-  .top {
-    gap: 12px;
-    flex-wrap: wrap;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 0;
-  }
-  .brand {
-    margin-right:auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-  }
-  .back,
-  .foot a {
-    color: rgb(250 250 250 / 0.72);
-    font-size: 14px;
-  }
-  .back:hover,
-  .foot a:hover {
-    color: var(--color-accent);
-  }
-
-  .content {
-    display: grid;
-    flex: 1;
-    align-items: center;
-    gap: clamp(32px, 5vw, 64px);
-    padding: clamp(24px, 6vh, 72px) 0;
-  }
-  @media (min-width: 900px) {
-    .content {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      max-width: 900px;
-    }
-  }
-
-  .kicker {
-    color: #bfe3f2;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  h1 {
-    margin: 14px 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(40px, 6.2vw, 74px);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  .lit {
-    color: #bfe3f2;
-    text-shadow:
-      0 0 18px rgb(191 227 242 / 0.5),
-      0 0 46px rgb(120 190 230 / 0.3);
-  }
-  .lead {
-    max-width: 48ch;
-    margin-top: 20px;
-    color: rgb(250 250 250 / 0.8);
-    font-size: clamp(16px, 1.5vw, 18px);
-    line-height: 1.6;
-  }
-  .steps {
-    display: grid;
-    gap: 12px;
-    max-width: 46ch;
-    margin-top: 26px;
-    color: rgb(250 250 250 / 0.82);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .steps li {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 12px;
-    align-items: start;
-  }
-  .steps b {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border: 1px solid rgb(191 227 242 / 0.6);
-    border-radius: 50%;
-    color: #bfe3f2;
-    font-size: 13px;
-  }
-  .steps strong {
-    color: #fff;
-  }
-
-  /* The ticket: warm paper lit from the lantern side, with a perforated edge. */
-  .ticket {
-    --rx: 0deg;
-    --ry: 0deg;
-    justify-self: center;
-    width: min(100%, 300px);
-    margin: 0;
-    padding: 20px 22px 18px;
-    border-radius: 14px;
-    background:
-      radial-gradient(circle at 110% -10%, rgb(255 196 110 / 0.55), transparent 55%),
-      linear-gradient(180deg, #f8efdc, #efe2c4);
-    color: #1d1a14;
-    box-shadow:
-      0 30px 70px -20px rgb(0 0 0 / 0.75),
-      0 0 0 1px rgb(255 255 255 / 0.25) inset,
-      18px -10px 60px -18px rgb(255 170 70 / 0.45);
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(-2deg);
-    transition: transform 0.25s ease-out;
-    animation: float 7s ease-in-out infinite alternate;
-  }
-  @keyframes float {
-    from {
-      translate: 0 -4px;
-    }
-    to {
-      translate: 0 6px;
-    }
-  }
-  .ticket-head,
-  .ticket-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .ticket-head {
-    padding-bottom: 14px;
-    border-bottom: 2px dashed rgb(29 26 20 / 0.35);
-    font-family: 'Fraunces', serif;
-    font-size: 15px;
-    font-style: italic;
-    letter-spacing: 0.04em;
-    text-transform: none;
-  }
-  .qr {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 18px 0 14px;
-    padding: 12px;
-    border-radius: 8px;
-    background: #fff;
-    image-rendering: pixelated;
-  }
-  figcaption {
-    display: grid;
-    gap: 4px;
-    text-align: center;
-  }
-  figcaption strong {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-  figcaption span {
-    color: rgb(29 26 20 / 0.66);
-    font-size: 12px;
-  }
-  .ticket-foot {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 2px dashed rgb(29 26 20 / 0.35);
-    color: rgb(29 26 20 / 0.7);
-  }
-  .save {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 999px;
-    background: #1d2440;
-    color: #bfe3f2;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-  .save:hover {
-    background: #000;
-  }
-
-  .foot {
-    display: flex;
-    justify-content: space-between;
-    padding: 22px 0 28px;
-    color: rgb(250 250 250 / 0.55);
-    font-size: 13px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .stage,
-    .glow,
-    .motes i,
-    .rain,
-    .ticket {
-      animation: none;
-    }
-    .motes {
-      display: none;
-    }
+  .support-page .site-nav{width:100%}.support-page{display:flex;flex-direction:column;min-height:100svh;isolation:isolate}
+  .donate{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.78fr);align-items:center;gap:48px;flex:1;width:100%;max-width:1200px;margin:auto;padding:106px clamp(22px,5vw,64px) 80px}
+  .donate::before{content:'';position:absolute;inset:0 -100vw;z-index:-2;background:linear-gradient(transparent 45%,var(--color-bg) 92%)}
+  .donate :global(.land){width:100vw;height:min(800px,100%);left:50%;transform:translateX(-50%);mask-image:linear-gradient(to right,transparent 48%,#000 68%),linear-gradient(transparent,#000 23%);mask-composite:intersect}
+  .sun{top:14px;right:5%;font-size:32px;line-height:1}
+  .copy{max-width:510px}
+  .kicker{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.14em}
+  h1{font:600 clamp(35px,5.1vw,63px)/1.06 var(--font-display);letter-spacing:-.025em;margin:18px 0 24px;text-wrap:balance}
+  .lit{white-space:nowrap;text-decoration:underline;text-decoration-color:#78bad6;text-underline-offset:7px;text-decoration-thickness:4px}
+  .lead{font-size:17px;line-height:1.65}
+  .steps{display:grid;gap:15px;margin-top:26px;font-size:14px;line-height:1.6}
+  li{display:flex;gap:13px}
+  b{flex:none;display:grid;place-items:center;background:var(--color-accent);color:var(--color-bg);border-radius:50%;width:28px;height:28px}
+  .ticket{position:relative;width:min(100%,310px);padding:21px;justify-self:center;background:var(--color-card);border:1px solid var(--color-line);border-radius:24px;box-shadow:0 6px 0 #1d244015,0 15px 40px #141a2e17;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+  .ticket-head,.ticket-foot,.foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .ticket-head{font:600 23px var(--font-display);padding-bottom:14px;border-bottom:2px dashed var(--color-line)}
+  .mascot{position:absolute;bottom:calc(100% - 43px);right:25px}
+  .qr{margin:16px auto 12px;background:white;padding:6px;border-radius:14px}
+  figcaption{display:grid;text-align:center;gap:4px;font-size:14px}
+  figcaption span,.ticket-foot,.foot{font-size:13px;color:var(--color-muted)}
+  .ticket-foot{margin-top:16px;padding-top:15px;border-top:2px dashed var(--color-line)}
+  .save{border-radius:999px;padding:12px 18px;background:var(--color-accent);color:var(--color-bg);font-weight:650}
+  .foot{background:var(--color-bg);padding:22px max(20px,calc((100% - 1072px)/2));flex-wrap:wrap}
+  @media(max-width:820px){
+    .donate{display:flex;flex-direction:column;padding-top:54px;gap:76px}
+    .donate :global(.land){height:560px;width:170vw;mask-image:linear-gradient(transparent,#000 35%)}
+    .sun{top:22px;right:24px;width:40px;height:40px;font-size:25px;left:auto;bottom:auto}
+    .kicker{max-width:calc(100% - 55px)}
+    .lead{font-size:16px}
   }
 </style>

@@ -12,15 +12,15 @@
   overflow: hidden;
 }
 [data-theme="dark"] .sky {
-  --peak: #375278;
+  --peak: #41545c;
   --cap: #a6c7eb;
-  --ridge: #263758;
-  --lake: #426a91;
-  --fir: #19233d;
-  --drift: #2a4160;
+  --ridge: #2b3639;
+  --lake: #456266;
+  --fir: #161d20;
+  --drift: #262b2c;
   --wave: #67b9bc;
   --glint: #95d5ed;
-  background: linear-gradient(155deg, #121830 12%, #1c3153 50%, #51889e 82%);
+  background: linear-gradient(155deg, #101010 12%, #181a1c 50%, #304447 82%);
 }
 [data-theme="light"] :is(.night, .ribbon, .stars),
 [data-theme="dark"] .day {

@@ -2,7 +2,7 @@
 
 The Pinguin Charming studio landing page (lists the Pichy products). See README.md for commands.
 
-- The homepage uses Soft with a Fjord day scene and Aurora night scene. The sun or moon switches themes with a circular reveal unless motion is reduced. The first visit follows the device theme. The support page keeps its night artwork.
+- The homepage uses Soft with a Fjord day scene and Aurora night scene. The sun or moon switches themes with a circular reveal unless motion is reduced. The first visit follows the device theme. The support page uses the same landscape and preserves the QRIS ticket.
 - Indonesian is the default. Keep English text and accessible labels in sync. Use data-en for leaf text and data-english for placeholders, alt text or aria labels. The language buttons update the page in place so the forms keep their values.
 - Copy is Indonesian, casual but polite, talking to the visitor as "kamu". No first person at all: no "saya", "kami", "aku", "lu/gua", "Anda". Use passive or drop the subject ("nanti kamu dihubungi", "bikin alat digital..."). Use "gak", "buat", "udah", "aplikasi" (not "nggak", "untuk", "sudah", "app"). Product status is "Udah bisa dipakai" or "Masih ide" (use "Lagi dibikin" only once work on it has actually started). The owner's contact details (phone, email) never go on the page: visitors leave theirs in the form, and the only way to reach the owner is the link to https://jabbar-hafizh.github.io/.
 - `src/worker.ts` serves `dist/` and handles `POST /api/idea` and `POST /api/subscribe` into D1 (`migrations/`). Each new entry is also emailed to the owner through Resend (secrets `RESEND_API_KEY` and `OWNER_ALERT_EMAIL`, see the Alerts section of the README).

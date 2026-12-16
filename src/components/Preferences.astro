@@ -1,11 +1,10 @@
 ---
 interface Props {
   title: string
-  nightOnly?: boolean
 }
-const { title, nightOnly = false } = Astro.props
+const { title } = Astro.props
 ---
-<meta name="theme-color" content="#141a2e" data-night-only={nightOnly ? 'true' : undefined} />
+<meta name="theme-color" content="#101010" />
 <meta name="english-title" content={title} />
 <script is:inline>
   // Resolve the saved preferences before the first paint, even when storage is disabled.
@@ -18,7 +17,7 @@ const { title, nightOnly = false } = Astro.props
       if (saved === 'light' || saved === 'dark') theme = saved
     } catch {}
     const meta = document.querySelector('meta[name="theme-color"]')
-    root.dataset.theme = meta.dataset.nightOnly ? 'dark' : theme
+    root.dataset.theme = theme
     if (root.dataset.theme === 'light') meta.content = '#fff8ec'
   }
 </script>
@@ -68,7 +67,7 @@ const { title, nightOnly = false } = Astro.props
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
     const apply = () => {
       root.dataset.theme = next
-      if(color) color.content = next === 'dark' ? '#141a2e' : '#fff8ec'
+      if(color) color.content = next === 'dark' ? '#101010' : '#fff8ec'
       save('pichy.theme',next)
       themeLabel()
     }
