@@ -1,0 +1,76 @@
+---
+const columns = [
+  {
+    id: 'Produk',
+    en: 'Products',
+    links: [
+      { href: 'https://github.com/pinguincharming/pichy-db#download', id: 'Pichy DB' },
+      { href: 'https://wedding.altivola.workers.dev', id: 'Pichy Wedding' },
+    ],
+  },
+  {
+    id: 'Sumber',
+    en: 'Resources',
+    links: [
+      {
+        href: 'https://github.com/pinguincharming/pichy-db/blob/main/docs/guide.md',
+        id: 'Panduan Pichy DB',
+        en: 'Pichy DB guide',
+      },
+      { href: 'https://github.com/pinguincharming/pichy-db/releases', id: 'Catatan rilis', en: 'Release notes' },
+      { href: 'https://github.com/pinguincharming', id: 'GitHub' },
+    ],
+  },
+  {
+    id: 'Studio',
+    en: 'Studio',
+    links: [
+      { href: '/dukung', id: 'Dukung', en: 'Support' },
+      { href: 'https://jabbar-hafizh.github.io/', id: 'Tentang pembuat', en: 'About the maker' },
+    ],
+  },
+  {
+    id: 'Legal',
+    en: 'Legal',
+    links: [
+      { href: '/privasi', id: 'Privasi', en: 'Privacy' },
+      { href: 'https://github.com/pinguincharming/www/blob/main/LICENSE', id: 'Lisensi MIT', en: 'MIT license' },
+    ],
+  },
+]
+---
+
+<footer class="mt-6 border-t border-line pt-12 pb-10 text-sm">
+  <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <div class="flex flex-col gap-3">
+      <a href="/" class="flex items-center gap-2.5 font-display text-lg font-semibold">
+        <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
+        Pinguin Charming
+      </a>
+      <p class="max-w-[260px] text-faint">
+        <span data-en="Simple, open-source software from Indonesia.">Software simpel dan open source dari Indonesia.</span>
+      </p>
+    </div>
+    <nav class="contents" aria-label="Footer">
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-3">
+            <h2 class="font-semibold" data-en={column.en}>
+              {column.id}
+            </h2>
+            <ul class="flex flex-col gap-2.5 text-faint">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="hover:text-fg" data-en={link.en}>
+                    {link.id}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+  <p class="mt-12 text-[13px] text-faint">© 2026 Pinguin Charming</p>
+</footer>

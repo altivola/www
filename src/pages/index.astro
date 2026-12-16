@@ -1,36 +1,76 @@
 ---
 import '../styles/global.css'
+import Footer from '../components/Footer.astro'
 import Hero from '../components/Hero.astro'
 import Preferences from '../components/Preferences.astro'
 
-const availableProducts = [
+const icons = {
+  database:
+    '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4m-3 9h.01M15 13h.01M9 17h6"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3-3v3"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',
+}
+
+const products = [
   {
+    id: 'db',
     name: 'Pichy DB',
-    english:
-      'A free database client for Apple Silicon Macs and Windows x64. Try the demo database or connect your AI agent via MCP.',
-    altEn: 'SQL editor and query results in Pichy DB',
-    ctaEn: 'Free download',
-    text: 'Aplikasi database gratis buat Mac dengan Apple Silicon dan Windows x64. Ada database contoh buat langsung dicoba, dan bisa dipakai bareng agent AI lewat MCP.',
+    icon: '/products/pichy-db-icon.webp',
+    tagline: 'Semua database kamu, satu aplikasi.',
+    taglineEn: 'All your databases, one app.',
+    text: 'Aplikasi database gratis buat Mac Apple Silicon dan Windows x64. Ringan, cepat, dan jalan di komputer kamu sendiri.',
+    textEn:
+      'A free database client for Apple Silicon Macs and Windows x64. Light, fast, and running on your own computer.',
+    features: [
+      {
+        icon: icons.database,
+        id: 'PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, Redis, dan Cloudflare D1',
+        en: 'PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, Redis and Cloudflare D1',
+      },
+      { icon: icons.play, id: 'Database contoh buat langsung dicoba', en: 'A sample database to try right away' },
+      {
+        icon: icons.bot,
+        id: 'Server MCP buat agent AI kayak Claude dan Codex',
+        en: 'An MCP server for AI agents like Claude and Codex',
+      },
+    ],
     image: '/products/pichy-db.webp',
     imageAlt: 'Tampilan editor SQL dan hasil kueri di Pichy DB',
+    altEn: 'SQL editor and query results in Pichy DB',
     href: 'https://github.com/pinguincharming/pichy-db#download',
     cta: 'Download gratis',
+    ctaEn: 'Free download',
+    repo: 'https://github.com/pinguincharming/pichy-db',
+    download: true,
   },
   {
+    id: 'wedding',
     name: 'Pichy Wedding',
-    english:
-      'Free online wedding invitations with personal links for each guest. Draft without an account, then sign in to save and share. Includes RSVPs, QR check-in, a photo booth and a digital disposable camera.',
-    altEn: 'Pichy Wedding homepage',
-    ctaEn: 'Visit website',
-    text: 'Undangan nikah online gratis, dengan link khusus buat tiap tamu. Draf bisa dibikin tanpa akun, tapi buat nyimpen dan bagiin undangannya perlu login. Ada RSVP, check-in lewat QR, photobooth, dan kamera digital sekali pakai.',
+    icon: '/products/pichy-wedding-icon.webp',
+    tagline: 'Undangan nikah yang gampang dibagi.',
+    taglineEn: 'Wedding invitations that are easy to share.',
+    text: 'Undangan nikah online gratis. Draf bisa dibikin tanpa akun, login cuma buat nyimpen dan bagiin.',
+    textEn: 'Free online wedding invitations. Draft without an account, sign in only to save and share.',
+    features: [
+      { icon: icons.link, id: 'Link khusus buat tiap tamu', en: 'A personal link for every guest' },
+      { icon: icons.qr, id: 'RSVP dan check-in lewat QR', en: 'RSVPs and QR check-in' },
+      { icon: icons.camera, id: 'Photobooth dan kamera sekali pakai', en: 'A photo booth and a disposable camera' },
+    ],
     image: '/products/pichy-wedding.webp',
     imageAlt: 'Beranda Pichy Wedding dengan judul Akhirnya, nikah! dan ilustrasi para tamu',
+    altEn: 'Pichy Wedding homepage',
     href: 'https://wedding.altivola.workers.dev',
     cta: 'Buka website',
+    ctaEn: 'Visit website',
+    repo: 'https://github.com/pinguincharming/pichy-wedding',
+    download: false,
   },
 ]
 
-const title = 'Pinguin Charming: biar urusan digital kamu beres sendiri'
+const title = 'Pinguin Charming: alat digital simpel dan open source'
 const description = 'Studio software kecil dari Indonesia. Coba aplikasi database gratis dan undangan nikah online.'
 // Absolute URLs for link previews. They follow `site` in astro.config.mjs, so a new domain changes in one place.
 const url = new URL('/', Astro.site).href
@@ -59,7 +99,7 @@ const field =
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
-    <Preferences title="Pinguin Charming | Simple tools for everyday tasks" />
+    <Preferences title="Pinguin Charming | Simple, open-source digital tools" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -74,44 +114,65 @@ const field =
     <Hero />
 
     <main class="mx-auto max-w-[1200px] px-[clamp(22px,5vw,64px)] pt-6">
-      <section id="produk" class="flex scroll-mt-6 flex-col gap-6 pb-20">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+      <section id="produk" class="flex scroll-mt-6 flex-col gap-20 pb-24 md:gap-28">
+        <div class="-mb-10 flex flex-col gap-3 md:-mb-16">
+          <p class="text-sm font-semibold tracking-[0.14em] text-faint uppercase" data-en="Products">Produk</p>
           <h2 class="font-display text-3xl font-semibold sm:text-4xl" data-en="Pichy products">Produk Pichy</h2>
-          <label class="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-3 text-sm focus-within:border-accent">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
-            <span class="sr-only" data-en="Search products">Cari produk</span>
-            <input id="search" type="search" class="w-36 outline-none placeholder:text-muted" placeholder="Cari produk" data-english="Search products" />
-          </label>
         </div>
-        <p id="no-products" hidden role="status" data-en="No matching products. Try another name.">Produk belum ketemu. Coba nama lain.</p>
-        <div class="grid gap-5 md:grid-cols-2">
-          {
-            availableProducts.map((product) => (
-              <article data-product={product.name} class="soft flex min-w-0 flex-col overflow-hidden border border-line bg-card transition-colors focus-within:border-accent hover:border-field">
+        {
+          products.map((product, index) => (
+            <article class="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+              <div class:list={['flex flex-col items-start gap-5', index % 2 === 1 && 'md:order-2']}>
+                <div class="flex items-center gap-3">
+                  <img src={product.icon} alt="" width="48" height="48" class="size-12 rounded-xl shadow-sm" />
+                  <h3 class="font-display text-xl font-semibold">{product.name}</h3>
+                </div>
+                <p data-en={product.taglineEn} class="font-display text-[clamp(28px,3.4vw,40px)] leading-[1.15] font-bold tracking-[-0.02em]">
+                  {product.tagline}
+                </p>
+                <p data-en={product.textEn} class="max-w-[46ch] text-[17px] leading-relaxed text-muted">{product.text}</p>
+                <ul class="flex flex-col gap-3">
+                  {product.features.map((feature) => (
+                    <li class="flex items-start gap-3">
+                      <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-card">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={feature.icon} />
+                      </span>
+                      <span data-en={feature.en} class="pt-1.5 text-[15px]">{feature.id}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-2 flex flex-col items-start gap-2.5">
+                  <div class="flex flex-wrap items-center gap-4">
+                    <a
+                      href={product.href}
+                      data-download={product.download ? '' : undefined}
+                      data-en={product.ctaEn}
+                      class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 text-[15px] font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {product.cta}
+                    </a>
+                    <a href={product.repo} class="text-sm font-semibold text-muted hover:text-fg"><span data-en="Source code">Kode sumber</span> →</a>
+                  </div>
+                  {product.download && (
+                    <p data-download-other hidden class="text-[13px] text-faint" />
+                  )}
+                </div>
+              </div>
+              <div class="soft overflow-hidden border border-line bg-card shadow-[0_24px_60px_-28px_#1d244055]">
                 <img
                   src={product.image}
-                  alt={product.imageAlt} data-english={product.altEn}
+                  alt={product.imageAlt}
+                  data-english={product.altEn}
                   width="1120"
                   height="700"
                   loading="lazy"
                   decoding="async"
-                  class="aspect-[8/5] w-full border-b border-line bg-bg object-cover"
+                  class="aspect-[8/5] w-full object-cover"
                 />
-                <div class="flex flex-1 flex-col items-start gap-3 px-5 py-6 sm:p-7">
-                  <h3 class="font-display text-2xl font-bold">{product.name}</h3>
-                  <p data-en={product.english} class="mb-2 leading-relaxed text-muted">{product.text}</p>
-                  <a
-                    href={product.href} data-en={product.ctaEn} data-english={`${product.ctaEn}: ${product.name}`}
-                    aria-label={`${product.cta}: ${product.name}`}
-                    class="mt-auto inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    {product.cta}
-                  </a>
-                </div>
-              </article>
-            ))
-          }
-        </div>
+              </div>
+            </article>
+          ))
+        }
       </section>
 
       <section
@@ -119,64 +180,36 @@ const field =
         class="soft mx-auto mb-6 flex max-w-[760px] scroll-mt-6 flex-col gap-8 border border-line bg-card px-5 py-8 sm:p-14"
       >
         <div class="flex flex-col items-center gap-2.5 text-center">
-          <h2 class="font-display text-[clamp(30px,4vw,44px)] leading-[1.1] font-bold tracking-[-0.02em]">
-            <span data-en="Got">Punya</span> <span data-en="an idea?" class="rounded-lg bg-accent px-2.5 text-bg">ide sendiri?</span>
+          <h2 class="font-display text-[clamp(28px,3.6vw,40px)] leading-[1.15] font-bold tracking-[-0.02em]">
+            <span data-en="Suggest a feature or product">Usul fitur atau produk</span>
           </h2>
-          <p class="text-[17px] text-muted"><span data-en="Tell us what you have in mind.">Ada ide? Tulis dulu aja sini.</span></p>
+          <p class="max-w-[520px] text-[17px] text-muted"><span data-en="Ideas from users decide what gets built next. A rough description is fine.">Usulan dari pengguna jadi bahan buat nentuin produk berikutnya. Gambaran kasar juga gak apa-apa.</span></p>
         </div>
-        <form data-form="/api/idea" class="flex flex-col gap-7">
-          <div class="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4">
-            <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">1</span>
-            <label class="flex flex-col gap-2">
-              <span class="text-[17px] font-semibold"><span data-en="Your idea">Ide kamu</span></span>
-              <span class="text-sm leading-normal text-muted"><span data-en="Use your own words. A rough idea is fine.">Ceritain aja pakai bahasa sehari-hari, gak usah rapi.</span></span>
-              <textarea
-                name="idea"
-                required
-                maxlength="5000"
-                rows="5"
-                placeholder="Misal: aplikasi kasir buat warung kopi, bisa catat stok dan laporan harian" data-english="For example, a coffee shop register that tracks stock and daily sales"
-                class:list={[field, 'resize-y']}></textarea>
-            </label>
-          </div>
-          <div class="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4">
-            <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">2</span>
-            <label class="flex flex-col gap-2">
-              <span class="text-[17px] font-semibold"
-                ><span data-en="Your name ">Nama kamu </span><span class="text-sm font-normal text-faint"><span data-en="(optional)">(boleh dikosongin)</span></span></span
-              >
-              <span class="text-sm leading-normal text-muted"><span data-en="What should we call you?">Biar tau harus manggil kamu apa.</span></span>
-              <input name="name" type="text" maxlength="200" autocomplete="name" placeholder="Nama kamu" data-english="Your name" class={field} />
-            </label>
-          </div>
-          <div class="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4">
-            <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">3</span>
-            <label class="flex flex-col gap-2">
-              <span class="text-[17px] font-semibold"><span data-en="WhatsApp or email">WhatsApp atau email</span></span>
-              <span class="text-sm leading-normal text-muted"><span data-en="Only used to follow up about your idea. Never shared.">Buat ngabarin kamu soal idenya. Gak bakal disebar.</span></span>
-              <input
-                name="contact"
-                type="text"
-                required
-                maxlength="200"
-                placeholder="0812... atau email@kamu.com" data-english="Phone number or you@example.com"
-                class={field}
-              />
-            </label>
-          </div>
+        <form data-form="/api/idea" class="flex flex-col gap-5">
+          <label class="flex flex-col gap-2">
+            <span class="text-[15px] font-semibold"><span data-en="Your idea">Ide kamu</span></span>
+            <textarea
+              name="idea"
+              required
+              maxlength="5000"
+              rows="4"
+              placeholder="Misal: aplikasi kasir buat warung kopi, bisa catat stok dan laporan harian" data-english="For example, a coffee shop register that tracks stock and daily sales"
+              class:list={[field, 'resize-y']}></textarea>
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="text-[15px] font-semibold">Email</span>
+            <input name="contact" type="email" required maxlength="200" autocomplete="email" placeholder="email@kamu.com" data-english="you@example.com" class={field} />
+          </label>
           <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <button
             type="submit"
-            class="h-14 rounded-xl bg-accent text-[17px] font-bold text-bg hover:opacity-90 disabled:opacity-60"
-            ><span data-en="Send idea">Kirim ide</span></button
+            class="h-13 rounded-xl bg-accent text-base font-bold text-bg hover:opacity-90 disabled:opacity-60"
+            ><span data-en="Send suggestion">Kirim usulan</span></button
           >
-          <p data-status class="-mt-3 text-center text-sm text-faint" aria-live="polite">
-            <span data-en="Expect a reply using the contact details above.">Nanti kamu dihubungi lewat kontak di atas.</span>
+          <p data-status class="-mt-1 text-center text-sm text-faint" aria-live="polite">
+            <span data-en="Only used to reply about your suggestion.">Email cuma dipakai buat balas soal usulan kamu.</span>
           </p>
         </form>
-        <p class="text-center text-sm text-muted">
-          <span data-en="Prefer to chat? Meet the creator at">Mau ngobrol langsung? Kenalan dulu di</span>{' '}<a href="https://jabbar-hafizh.github.io/" class="text-accent hover:underline">jabbar-hafizh.github.io</a>
-        </p>
       </section>
 
       <section
@@ -184,9 +217,9 @@ const field =
         class="soft mb-18 flex flex-wrap items-center justify-between gap-6 border border-line bg-card px-5 py-10 sm:p-14"
       >
         <div class="flex max-w-[460px] flex-col gap-2">
-          <h2 class="font-display text-[28px] font-bold"><span data-en="Want early access?">Mau jadi yang pertama coba?</span></h2>
+          <h2 class="font-display text-[28px] font-bold"><span data-en="Product updates">Kabar produk baru</span></h2>
           <p data-status class="text-[15px] text-muted" aria-live="polite">
-            <span data-en="One email per new product. No spam.">Satu email tiap ada produk baru. Gak ada spam.</span>
+            <span data-en="A short email when something new ships. No spam.">Email singkat tiap ada rilis baru. Tanpa spam.</span>
           </p>
         </div>
         <form data-form="/api/subscribe" class="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -204,36 +237,47 @@ const field =
           <button
             type="submit"
             class="h-12 rounded-[10px] bg-accent px-5 text-[15px] font-semibold text-bg hover:opacity-90 disabled:opacity-60"
-            ><span data-en="Notify me">Kabarin ya</span></button
+            ><span data-en="Subscribe">Langganan</span></button
           >
         </form>
       </section>
 
-      <footer class="flex flex-wrap justify-between gap-4 border-t border-line pt-7 pb-10 text-[13px] text-faint">
-        <span
-          >© 2026 Pinguin Charming, <span data-en="made by">dibikin oleh</span> <a href="https://jabbar-hafizh.github.io/" class="hover:text-accent"
-            >Abdul Jabbar Hafizh</a
-          ></span
-        >
-        <span class="flex flex-wrap gap-5">
-          <a href="/dukung" class="hover:text-accent"><span data-en="Support Pinguin Charming">Dukung Pinguin Charming</span></a>
-          <a href="https://github.com/pinguincharming" class="hover:text-accent">github.com/pinguincharming</a>
-        </span>
-      </footer>
+      <Footer />
     </main>
     <script>
-      const search = document.querySelector<HTMLInputElement>('#search')
-      const products = document.querySelectorAll<HTMLElement>('[data-product]')
-      const empty = document.querySelector<HTMLElement>('#no-products')
-      search?.addEventListener('input', () => {
-        const term = search.value.trim().toLowerCase()
-        let matches = 0
-        for (const product of products) {
-          product.hidden = !product.dataset.product?.toLowerCase().includes(term)
-          if (!product.hidden) matches++
-        }
-        if (empty) empty.hidden = matches > 0
-      })
+      // Point the Pichy DB button at the installer for this device. Others keep the GitHub download section.
+      const releases = 'https://github.com/pinguincharming/pichy-db/releases/latest/download/'
+      const ua = navigator.userAgent
+      const mobile = /Android|iPhone|iPad/.test(ua)
+      const platform = mobile ? null : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : null
+      const downloads = {
+        mac: { file: 'altivola-db-macos-arm64.dmg', id: 'Download buat Mac', en: 'Download for Mac' },
+        windows: { file: 'altivola-db-windows-x64-setup.exe', id: 'Download buat Windows', en: 'Download for Windows' },
+      }
+      const button = document.querySelector<HTMLAnchorElement>('[data-download]')
+      const other = document.querySelector<HTMLElement>('[data-download-other]')
+      if (platform && button && other) {
+        const pick = downloads[platform]
+        const rest = downloads[platform === 'mac' ? 'windows' : 'mac']
+        button.href = releases + pick.file
+        button.dataset.id = pick.id
+        button.dataset.en = pick.en
+        button.textContent = document.documentElement.lang === 'en' ? pick.en : pick.id
+        const note =
+          platform === 'mac'
+            ? ['Buat Mac Apple Silicon (M1 ke atas). Juga ada ', 'For Apple Silicon Macs (M1 and later). Also on ']
+            : ['Buat Windows 64-bit. Juga ada ', 'For 64-bit Windows. Also on ']
+        const span = document.createElement('span')
+        span.dataset.id = note[0]
+        span.dataset.en = note[1]
+        span.textContent = document.documentElement.lang === 'en' ? note[1] : note[0]
+        const link = document.createElement('a')
+        link.href = releases + rest.file
+        link.className = 'underline hover:text-fg'
+        link.textContent = platform === 'mac' ? 'Windows' : 'Mac'
+        other.replaceChildren(span, link)
+        other.hidden = false
+      }
 
       function showStatus(status: HTMLElement,id: string,en: string,success: boolean) {
         status.dataset.id = id
@@ -260,10 +304,10 @@ const field =
             if (res.ok) form.reset()
             if (status) {
               const [id,en] = res.ok
-                ? idea ? ['Makasih! Idenya udah masuk, nanti kamu dihubungi ya.', 'Thanks! Your idea came through. Expect a reply soon.']
+                ? idea ? ['Makasih! Usulannya udah masuk.', 'Thanks! Your suggestion came through.']
                   : ['Sip, nanti dikabarin pas ada produk baru.', 'You’re on the list. Look out for the next release.']
                 : res.status === 400
-                  ? idea ? ['Ide sama kontaknya diisi dulu ya.', 'Enter your idea and contact details.']
+                  ? idea ? ['Ide sama email-nya diisi dulu ya.', 'Enter your idea and email.']
                     : ['Email-nya kayaknya belum bener, cek lagi ya.', 'Check your email address and try again.']
                   : ['Gagal kirim, coba lagi ya.', 'Couldn’t send. Please try again.']
               showStatus(status,id,en,res.ok)

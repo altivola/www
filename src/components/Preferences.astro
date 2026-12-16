@@ -6,16 +6,24 @@ const { title } = Astro.props
 ---
 <meta name="theme-color" content="#101010" />
 <meta name="english-title" content={title} />
+<style is:inline>html.translating body{visibility:hidden}</style>
 <script is:inline>
   // Resolve the saved preferences before the first paint, even when storage is disabled.
   {
     const root = document.documentElement
-    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    let theme = 'light'
     try {
-      if (localStorage.getItem('pichy.locale') === 'en') root.lang = 'en'
+      if (localStorage.getItem('pichy.locale') !== 'id') root.lang = 'en'
       const saved = localStorage.getItem('pichy.theme')
       if (saved === 'light' || saved === 'dark') theme = saved
-    } catch {}
+    } catch {
+      root.lang = 'en'
+    }
+    // English is the default but the HTML is written in Indonesian, so hide the page until it is translated.
+    if (root.lang === 'en') {
+      root.classList.add('translating')
+      setTimeout(() => root.classList.remove('translating'), 1500)
+    }
     const meta = document.querySelector('meta[name="theme-color"]')
     root.dataset.theme = theme
     if (root.dataset.theme === 'light') meta.content = '#f6f9fb'
@@ -54,6 +62,7 @@ const { title } = Astro.props
     }
     for (const option of languages) option.setAttribute('aria-pressed', String(option.lang === root.lang))
     themeLabel()
+    root.classList.remove('translating')
   }
   translate()
   for (const option of languages) option.addEventListener('click',()=>{

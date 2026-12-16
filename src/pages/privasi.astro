@@ -1,0 +1,143 @@
+---
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+import Language from '../components/Language.astro'
+import Preferences from '../components/Preferences.astro'
+
+const title = 'Privasi · Pinguin Charming'
+const description = 'Data apa yang disimpan website Pinguin Charming, buat apa, dan cara minta dihapus.'
+const url = new URL('/privasi/', Astro.site).href
+
+const sections = [
+  {
+    id: 'Yang disimpan',
+    en: 'What is stored',
+    body: [
+      {
+        id: 'Website ini cuma nyimpen data yang kamu kirim sendiri lewat form.',
+        en: 'This website only stores what you send through its forms.',
+      },
+      {
+        id: 'Form usulan: ide dan email kamu. Form langganan: email kamu. Datanya disimpan di database Cloudflare D1.',
+        en: 'The suggestion form stores your idea and email. The updates form stores your email. Both go into a Cloudflare D1 database.',
+      },
+      {
+        id: 'Tiap usulan atau langganan baru juga dikirim sebagai email pemberitahuan ke pemilik Pinguin Charming lewat Resend.',
+        en: 'Each new suggestion or sign-up is also sent to the owner of Pinguin Charming as an email notification through Resend.',
+      },
+    ],
+  },
+  {
+    id: 'Dipakai buat apa',
+    en: 'How it is used',
+    body: [
+      {
+        id: 'Email dari form usulan cuma dipakai buat balas soal usulan itu. Email langganan cuma dipakai buat kirim kabar rilis baru.',
+        en: 'An email from the suggestion form is only used to reply about that suggestion. A sign-up email is only used to announce new releases.',
+      },
+      {
+        id: 'Data kamu gak dijual dan gak dibagikan ke pihak lain, selain layanan yang disebut di halaman ini.',
+        en: 'Your data is never sold or shared with anyone other than the services named on this page.',
+      },
+    ],
+  },
+  {
+    id: 'Di browser kamu',
+    en: 'In your browser',
+    body: [
+      {
+        id: 'Pilihan tema dan bahasa disimpan di localStorage browser kamu. Gak ada cookie pelacak dan gak ada analytics.',
+        en: 'Your theme and language choices are kept in your browser’s localStorage. There are no tracking cookies and no analytics.',
+      },
+      {
+        id: 'Font diambil dari Google Fonts, jadi browser kamu menghubungi server Google saat halaman dibuka.',
+        en: 'Fonts load from Google Fonts, so your browser contacts Google’s servers when a page opens.',
+      },
+      {
+        id: 'Cloudflare, tempat website ini berjalan, mencatat log teknis seperti alamat IP dan waktu akses buat menjaga layanan.',
+        en: 'Cloudflare, which runs this website, keeps technical logs such as IP addresses and request times to operate the service.',
+      },
+    ],
+  },
+  {
+    id: 'Produk Pichy',
+    en: 'Pichy products',
+    body: [
+      {
+        id: 'Pichy DB jalan di komputer kamu. Koneksi, kata sandi database, dan riwayat kueri disimpan di komputer kamu, gak dikirim ke Pinguin Charming. Aplikasinya cuma menghubungi GitHub buat ngecek versi baru.',
+        en: 'Pichy DB runs on your computer. Connections, database passwords and query history stay on your computer and are never sent to Pinguin Charming. The app only contacts GitHub to check for updates.',
+      },
+      {
+        id: 'Pichy Wedding nyimpen undangan yang kamu bikin di servernya. Halaman ini cuma membahas website Pinguin Charming.',
+        en: 'Pichy Wedding stores the invitations you create on its servers. This page only covers the Pinguin Charming website.',
+      },
+    ],
+  },
+  {
+    id: 'Minta data dihapus',
+    en: 'Deleting your data',
+    body: [
+      {
+        id: 'Kirim permintaan lewat form usulan di beranda pakai email yang sama, nanti datanya dihapus.',
+        en: 'Send a request through the suggestion form on the homepage using the same email, and your data will be deleted.',
+      },
+    ],
+  },
+]
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <Preferences title="Privacy · Pinguin Charming" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <div class="mx-auto max-w-[1200px] px-[clamp(22px,5vw,64px)]">
+      <header class="flex items-center justify-between gap-4 py-6">
+        <a href="/" class="flex items-center gap-2.5 font-display text-lg font-semibold">
+          <img src="/pichy/icon.webp" alt="" width="32" height="32" class="size-8 rounded-[8px]" />
+          Pinguin Charming
+        </a>
+        <Language />
+      </header>
+      <main class="mx-auto flex max-w-[680px] flex-col gap-10 pt-10 pb-20">
+        <div class="flex flex-col gap-3">
+          <p class="text-sm font-semibold tracking-[0.14em] text-faint uppercase" data-en="Privacy">Privasi</p>
+          <h1 class="font-display text-[clamp(34px,5vw,52px)] leading-[1.1] font-bold tracking-[-0.02em]" data-en="Your data, plainly explained.">
+            Data kamu, dijelasin apa adanya.
+          </h1>
+          <p class="text-faint" data-en="Last updated 16 December 2026">Terakhir diperbarui 16 Desember 2026</p>
+        </div>
+        {
+          sections.map((section) => (
+            <section class="flex flex-col gap-3">
+              <h2 class="font-display text-2xl font-semibold" data-en={section.en}>
+                {section.id}
+              </h2>
+              {section.body.map((line) => (
+                <p class="text-[17px] leading-relaxed text-muted" data-en={line.en}>
+                  {line.id}
+                </p>
+              ))}
+            </section>
+          ))
+        }
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

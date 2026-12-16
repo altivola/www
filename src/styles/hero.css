@@ -137,7 +137,7 @@
 .pet img {
   position: relative;
   display: block;
-  height: clamp(210px, 31vw, 366px);
+  height: clamp(180px, 25vw, 300px);
   width: 100%;
   object-fit: contain;
   transition: transform 0.25s;
@@ -165,6 +165,51 @@
   padding: 0.35em 0.75em;
   border-radius: 40px 40px 40px 6px;
   border: 1px solid var(--color-line);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pet:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pill.ghost {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 5px 0 #1d244012;
+  background: color-mix(in srgb, var(--color-card) 70%, transparent);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line);
+}
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 26px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trust svg {
+  color: #4f9cc2;
+}
+[data-theme="dark"] .trust svg {
+  color: var(--color-accent);
 }
 .sun {
   position: absolute;
@@ -229,6 +274,13 @@
   .intro,
   .discover {
     margin: auto;
+  }
+  .actions,
+  .trust {
+    justify-content: center;
+  }
+  .actions .discover {
+    margin: 0;
   }
   .intro h1 {
     font-size: clamp(33px, 10vw, 52px);
@@ -411,4 +463,52 @@
   .pill:hover {
     transform: none;
   }
+}
+
+/* Hand-drawn touch: wobbly edges (filter in Landscape.astro) and a thin ink line like Pichy's outline. */
+.sketch > path:not(.ripples path),
+.clouds path {
+  stroke: var(--ink-line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sky {
+  --ink-line: #2d4a6b99;
+}
+[data-theme="dark"] .sky {
+  --ink-line: #bfe3f233;
+}
+
+/* Calmer scene: fewer elements, looser lines. */
+.land path[stroke="#426689"],
+.land .ripples,
+.land use[href="#pine"],
+.land path[fill="var(--fir)"],
+.land .snow,
+.land .clouds path:nth-child(n + 2),
+.land .stars circle:not(:nth-child(4n)) {
+  display: none;
+}
+.sketch > path:not(.ripples path),
+.clouds path {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.sky {
+  --ink-line: #24385acc;
+}
+[data-theme="dark"] .sky {
+  --ink-line: #bfe3f259;
+}
+html[data-theme="light"] body {
+  --dot: #1d244012;
+}
+/* Quieter night: one aurora band, one big spark. */
+.land .ribbon path:not(:first-child),
+.land .stars use:not(:first-of-type) {
+  display: none;
+}
+.land .ribbon {
+  opacity: 0.7;
 }

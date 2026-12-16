@@ -20,6 +20,13 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+  /* Dotted paper under the hero, quiet enough to sit behind text. */
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
+  background-size: 22px 22px;
+  --dot: #ffffff14;
+}
+html[data-theme="light"] body {
+  --dot: #1d24401c;
 }
 
 html[data-theme="light"] {
