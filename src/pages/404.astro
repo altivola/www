@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Footer from '../components/Footer.astro'
 import Language from '../components/Language.astro'
 import Preferences from '../components/Preferences.astro'
 
@@ -13,7 +14,7 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="robots" content="noindex" />
-    <Preferences title="Page not found | Pinguin Charming" />
+    <Preferences title="Page not found · Pinguin Charming" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -25,33 +26,49 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
     />
   </head>
   <body class="font-sans antialiased">
-    <main class="mx-auto flex min-h-[100svh] max-w-[720px] flex-col justify-center gap-6 px-6 py-12">
-      <div class="flex justify-between items-center gap-2">
-      <a href="/" class="flex items-center gap-2.5 font-semibold">
-        <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
-        Pinguin Charming
-      </a>
-      <Language />
-      </div>
-      <img src="/pichy/mata-belo.webp" data-english="A surprised Pichy" alt="Pichy, maskot pinguin, kaget" width="360" height="582" class="mt-6 w-[110px]" />
-      <p class="text-sm font-semibold tracking-[0.2em] text-muted">404</p>
-      <h1 class="font-display text-[clamp(38px,7vw,68px)] leading-[1.2] font-bold tracking-[-0.03em]">
-        <span data-en="Page">Halaman</span> <span class="rounded-lg bg-accent px-2.5 text-bg"><span data-en="not found.">gak ketemu.</span></span>
-      </h1>
-      <p class="max-w-[520px] text-lg leading-relaxed text-fg/80">
-        <span data-en="The link might have a typo or the page may have moved.">Linknya mungkin salah ketik, atau halamannya udah pindah. Balik ke beranda aja ya.</span>
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="/" class="rounded-[10px] bg-accent px-5.5 py-3.5 text-[15px] font-semibold text-bg hover:opacity-90">
-          <span data-en="Back home">Ke beranda</span>
+    <div class="mx-auto max-w-[1200px] px-[clamp(22px,5vw,64px)]">
+      <header class="flex items-center justify-between gap-4 py-6">
+        <a href="/" class="flex items-center gap-2.5 font-display text-lg font-semibold">
+          <img src="/pichy/icon.webp" alt="" width="32" height="32" class="size-8 rounded-[8px]" />
+          Pinguin Charming
         </a>
-        <a
-          href="/#produk"
-          class="rounded-[10px] border border-field px-5.5 py-3.5 text-[15px] font-semibold hover:border-accent"
+        <Language />
+      </header>
+      <main class="flex min-h-[62svh] flex-col items-center justify-center gap-5 py-16 text-center">
+        <img
+          src="/pichy/mata-belo.webp"
+          alt="Pichy, maskot pinguin, kaget"
+          data-english="Pichy the penguin, surprised"
+          width="360"
+          height="582"
+          class="w-[104px]"
+        />
+        <p class="text-sm font-semibold tracking-[0.14em] text-faint uppercase">404</p>
+        <h1
+          class="font-display text-[clamp(34px,5.5vw,56px)] leading-[1.1] font-bold tracking-[-0.02em]"
+          data-en="Page not found."
         >
-          <span data-en="Explore products">Lihat produk</span>
-        </a>
-      </div>
-    </main>
+          Halaman gak ketemu.
+        </h1>
+        <p
+          class="max-w-[440px] text-[17px] leading-relaxed text-muted"
+          data-en="The link may be mistyped, or the page has moved."
+        >
+          Linknya mungkin salah ketik, atau halamannya udah pindah.
+        </p>
+        <div class="mt-2 flex flex-wrap justify-center gap-3">
+          <a href="/" class="inline-flex min-h-12 items-center rounded-xl bg-accent px-5 text-[15px] font-semibold text-bg hover:opacity-90">
+            <span data-en="Back to home">Ke beranda</span>
+          </a>
+          <a
+            href="/#produk"
+            class="inline-flex min-h-12 items-center rounded-xl border border-line bg-card px-5 text-[15px] font-semibold hover:border-field"
+          >
+            <span data-en="See products">Lihat produk</span>
+          </a>
+        </div>
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>
