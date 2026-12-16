@@ -1,0 +1,85 @@
+---
+interface Props {
+  title: string
+  nightOnly?: boolean
+}
+const { title, nightOnly = false } = Astro.props
+---
+<meta name="theme-color" content="#141a2e" data-night-only={nightOnly ? 'true' : undefined} />
+<meta name="english-title" content={title} />
+<script is:inline>
+  // Resolve the saved preferences before the first paint, even when storage is disabled.
+  {
+    const root = document.documentElement
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    try {
+      if (localStorage.getItem('pichy.locale') === 'en') root.lang = 'en'
+      const saved = localStorage.getItem('pichy.theme')
+      if (saved === 'light' || saved === 'dark') theme = saved
+    } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]')
+    root.dataset.theme = meta.dataset.nightOnly ? 'dark' : theme
+    if (root.dataset.theme === 'light') meta.content = '#fff8ec'
+  }
+</script>
+<script>
+  const root = document.documentElement
+  const title = document.title
+  const languages = document.querySelectorAll<HTMLButtonElement>('.language button')
+  const theme = document.querySelector<HTMLButtonElement>('[data-switch]')
+  const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  function save(key: string, value: string) {
+    try { localStorage.setItem(key, value) } catch { /* Private browsing */ }
+  }
+  function themeLabel() {
+    const dark = root.dataset.theme === 'dark'
+    const label = root.lang === 'en'
+      ? dark ? 'Switch to light mode' : 'Switch to dark mode'
+      : dark ? 'Pakai mode terang' : 'Pakai mode gelap'
+    if (theme) {
+      theme.title = label
+      theme.setAttribute('aria-label',label)
+    }
+  }
+  function translate(){
+    const en = root.lang === 'en'
+    document.title = en ? document.querySelector<HTMLMetaElement>('meta[name="english-title"]')?.content ?? title : title
+    for (const node of document.querySelectorAll<HTMLElement>('[data-en]')) {
+      if (node.dataset.id === undefined) node.dataset.id = node.textContent ?? ''
+      node.textContent = (en ? node.dataset.en : node.dataset.id) ?? ''
+    }
+    for (const node of document.querySelectorAll<HTMLElement>('[data-english]')) {
+      const attr = node instanceof HTMLImageElement ? 'alt' : node.hasAttribute('placeholder') ? 'placeholder' : 'aria-label'
+      node.dataset.original ??= node.getAttribute(attr) ?? ''
+      node.setAttribute(attr, (en ? node.dataset.english : node.dataset.original) ?? '')
+    }
+    for (const option of languages) option.setAttribute('aria-pressed', String(option.lang === root.lang))
+    themeLabel()
+  }
+  translate()
+  for (const option of languages) option.addEventListener('click',()=>{
+    root.lang = option.lang
+    save('pichy.locale',root.lang)
+    translate()
+  })
+  let switching = false
+  theme?.addEventListener('click',async ()=>{
+    if (switching) return
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      root.dataset.theme = next
+      if(color) color.content = next === 'dark' ? '#141a2e' : '#fff8ec'
+      save('pichy.theme',next)
+      themeLabel()
+    }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
+    const rect = theme.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const radius = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+    root.style.setProperty('--origin',x+'px '+y+'px')
+    root.style.setProperty('--radius',radius+'px')
+    switching = true
+    try { await document.startViewTransition(apply).finished } finally { switching=false }
+  })
+</script>

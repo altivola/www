@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import Language from '../components/Language.astro'
+import Preferences from '../components/Preferences.astro'
 
 const title = 'Dukung Pinguin Charming: traktir kopi lewat QRIS'
 const description =
@@ -37,7 +39,7 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
-    <meta name="theme-color" content="#06100f" />
+    <Preferences title="Support Pinguin Charming" nightOnly />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -76,29 +78,30 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
           <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
           Pinguin Charming
         </a>
-        <a href="/#produk" class="back">Lihat produk</a>
+        <a href="/#produk" class="back" data-en="Products">Lihat produk</a>
+        <Language />
       </nav>
 
       <main class="content">
         <section class="copy">
-          <p class="kicker">Dukung Pinguin Charming</p>
+          <p class="kicker" data-en="Support Pinguin Charming">Dukung Pinguin Charming</p>
           <h1>
-            Traktir kopi,<br />biar lampunya <span class="lit">tetap nyala.</span>
+            <span data-en="Buy a coffee,">Traktir kopi,</span><br /><span data-en="keep the lights">biar lampunya</span> <span class="lit"><span data-en="on.">tetap nyala.</span></span>
           </h1>
-          <p class="lead">
+          <p class="lead" data-en="Pinguin Charming products are free. If you find them useful, you can help cover server costs by buying a coffee via QRIS. Any amount is welcome. Contributions are optional and unlock no extra features.">
             Produk Pinguin Charming bisa dipakai gratis. Kalau ada yang kepakai dan kamu mau bantu biaya server, boleh traktir kopi
             lewat QRIS. Berapa aja, sukarela, dan gak ada fitur yang kebuka karenanya.
           </p>
           <ol class="steps">
-            <li><b>1</b><span>Scan dari aplikasi bank atau e-wallet. Di HP, tekan Simpan QR lalu buka dari galeri.</span></li>
-            <li><b>2</b><span>Cek nama yang muncul: <strong>Charming Store</strong>. Itu usaha pemilik Pinguin Charming.</span></li>
-            <li><b>3</b><span>Isi nominal sesukamu, lalu bayar. Makasih banyak!</span></li>
+            <li><b>1</b><span><span data-en="Scan with your banking app or e-wallet. On mobile, tap Save QR and open it from your photos.">Scan dari aplikasi bank atau e-wallet. Di HP, tekan Simpan QR lalu buka dari galeri.</span></span></li>
+            <li><b>2</b><span><span data-en="Check the merchant name.">Cek nama yang muncul:</span> <strong>Charming Store</strong>. <span data-en="This business belongs to the creator of Pinguin Charming.">Itu usaha pemilik Pinguin Charming.</span></span></li>
+            <li><b>3</b><span><span data-en="Enter any amount and confirm payment. Thank you!">Isi nominal sesukamu, lalu bayar. Makasih banyak!</span></span></li>
           </ol>
         </section>
 
         <figure class="ticket" data-tilt>
           <div class="ticket-head">
-            <span>Kopi malam</span>
+            <span><span data-en="Evening coffee">Kopi malam</span></span>
             <span>No. 001</span>
           </div>
           <img class="qr" src="/dukung/qris-charming-store.svg" alt={`QRIS ${merchant}`} width="260" height="260" />
@@ -107,15 +110,15 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
             <span>NMID ID1026571580756 · QRIS</span>
           </figcaption>
           <div class="ticket-foot">
-            <a class="save" href="/dukung/qris-charming-store.png" download="qris-pinguin-charming.png">Simpan QR</a>
-            <span>Nominal bebas</span>
+            <a class="save" href="/dukung/qris-charming-store.png" download="qris-pinguin-charming.png"><span data-en="Save QR">Simpan QR</span></a>
+            <span><span data-en="Any amount">Nominal bebas</span></span>
           </div>
         </figure>
       </main>
 
       <footer class="foot">
         <span>© 2026 Pinguin Charming</span>
-        <a href="/">Balik ke beranda</a>
+        <a href="/"><span data-en="Back home">Balik ke beranda</span></a>
       </footer>
     </div>
 
@@ -297,12 +300,15 @@ const motes = Array.from({ length: 16 }, (_, i) => ({
     padding: 0 clamp(18px, 4vw, 44px);
   }
   .top {
+    gap: 12px;
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 22px 0;
   }
   .brand {
+    margin-right:auto;
     display: flex;
     align-items: center;
     gap: 10px;

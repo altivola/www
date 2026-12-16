@@ -1,0 +1,51 @@
+<svg preserveAspectRatio="none" class="land" viewBox="0 0 800 500" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="light" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#95ffe7" stop-opacity="0"/><stop offset=".65" stop-color="#64f8d6" stop-opacity=".2"/><stop offset="1" stop-color="#82fce5" stop-opacity=".86"/></linearGradient>
+<linearGradient id="violet" x2="0" y2="1"><stop stop-color="#90b2ff" stop-opacity="0"/><stop offset="1" stop-color="#aeaaff" stop-opacity=".63"/></linearGradient>
+<path id="pine" fill="var(--fir)" d="M0-66-10-42-5-44-15-24-9-26-19-4-3-7-3 2H3V-7L18-4 8-25 14-24 5-44 10-42Z"/>
+<path id="spark" d="M0-10Q0 0 8 0Q0 0 0 10Q0 0-8 0Q0 0 0-10" fill="currentColor"/>
+</defs>
+<g class="mountains">
+<g class="day">
+
+<g class="clouds" fill="#fff" opacity=".75">
+  <path d="M375 189q5-17 24-14c5-40 62-37 65-4q28-4 32 18Z"/>
+  <path d="M708 146q6-11 23-10c12-34 44-27 51-6q28-5 44 16Z"/>
+  <path d="M288 90q7-9 21-8c7-18 32-17 39-2q18 0 19 10Z"/></g>
+<path d="M495 130q10-4 17 5 3-11 14-12m8 22q7-3 11 3 3-6 9-7" stroke="#426689" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+<g class="ribbon">
+  <path fill="url(#light)" d="M200-30H860V124C730 85 683 240 552 158S411 155 300 220Z"/>
+  <path fill="url(#violet)" d="M200-30H845V65C740 55 688 200 530 130Q480 99 410 155Z"/>
+  <path fill="url(#light)" d="M200-10H840V213Q731 110 616 184T475 190Z"/></g>
+<g class="stars" fill="#fff">
+  {Array.from({ length: 90 }, (_, i) => (
+    <circle cx={320 + (i*137 % 480)} cy={30 + (i*i*17 + i*7) % 220} r={0.7 + i%3 * 0.45} style={`animation-delay:-${i%11 * .3}s`} />
+  ))}
+  <use href="#spark" x="549" y="110"/>
+  <use href="#spark" x="734" y="175"/>
+  <use href="#spark" x="398" y="184"/></g>
+<path fill="var(--peak)" d="M300 332 456 212 476 223 518 173 579 238 631 260 739 182 820 246V344Z"/>
+<path fill="var(--cap)" d="M401 254 456 212 476 223 518 173 579 238 530 214 520 222 511 202 481 246 469 234 454 243 446 235ZM648 248 739 182 806 235 769 221 765 232 737 209 734 229 716 216 701 234 695 226Z"/>
+<path fill="var(--ridge)" d="M315 315Q399 232 453 258T549 262L608 256 695 262 813 208V337Z"/>
+<path fill="var(--lake)" d="M0 286H810V421H0Z"/>
+<path fill="var(--fir)" d="M334 269Q408 274 466 300H334ZM662 295Q756 282 800 255V295Z"/>
+<use href="#pine" transform="translate(384 289) scale(0.46)"/>
+  <use href="#pine" transform="translate(398 289) scale(0.64)"/>
+  <use href="#pine" transform="translate(414 289) scale(0.34)"/>
+  <use href="#pine" transform="translate(733 290) scale(0.65)"/>
+  <use href="#pine" transform="translate(749 286) scale(0.95)"/>
+  <use href="#pine" transform="translate(774 284) scale(1.45)"/>
+  <use href="#pine" transform="translate(796 280) scale(1.1)"/>
+<g stroke-linecap="round" stroke-width="3" class="ripples">
+  <path d="M427 312h59m14-9h13m-108 35h44m20-10h30m191-23h61m-28 10h13m-11 20h44" stroke="var(--glint)"/>
+  <path d="M440 320h59m186 3h38m39-17h21m-394 39h90" stroke="var(--wave)"/></g>
+<path fill="var(--drift)" d="M0 270C110 237 217 243 317 253S395 388 548 363Q660 311 800 357V500H0Z"/>
+<path fill="var(--bg)" d="M0 354C152 316 249 496 461 399S648 344 800 364V500H0Z"/>
+<g fill="white" class="day">
+  {Array.from({ length: 34 }, (_, i) => (
+    <circle class="snow" cx={325 + (i*103 % 490)} cy={60 + i*67 % 200} r={1+i%4 * .45} style={`animation-delay:-${i%17 * .75}s`} />
+  ))}
+</g>
+</g>
+</svg>

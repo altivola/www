@@ -1,9 +1,15 @@
 ---
 import '../styles/global.css'
+import Hero from '../components/Hero.astro'
+import Preferences from '../components/Preferences.astro'
 
 const availableProducts = [
   {
     name: 'Pichy DB',
+    english:
+      'A free database client for Apple Silicon Macs and Windows x64. Try the demo database or connect your AI agent via MCP.',
+    altEn: 'SQL editor and query results in Pichy DB',
+    ctaEn: 'Free download',
     text: 'Aplikasi database gratis buat Mac dengan Apple Silicon dan Windows x64. Ada database contoh buat langsung dicoba, dan bisa dipakai bareng agent AI lewat MCP.',
     image: '/products/pichy-db.webp',
     imageAlt: 'Tampilan editor SQL dan hasil kueri di Pichy DB',
@@ -12,6 +18,10 @@ const availableProducts = [
   },
   {
     name: 'Pichy Wedding',
+    english:
+      'Free online wedding invitations with personal links for each guest. Draft without an account, then sign in to save and share. Includes RSVPs, QR check-in, a photo booth and a digital disposable camera.',
+    altEn: 'Pichy Wedding homepage',
+    ctaEn: 'Visit website',
     text: 'Undangan nikah online gratis, dengan link khusus buat tiap tamu. Draf bisa dibikin tanpa akun, tapi buat nyimpen dan bagiin undangannya perlu login. Ada RSVP, check-in lewat QR, photobooth, dan kamera digital sekali pakai.',
     image: '/products/pichy-wedding.webp',
     imageAlt: 'Beranda Pichy Wedding dengan judul Akhirnya, nikah! dan ilustrasi para tamu',
@@ -23,14 +33,21 @@ const availableProducts = [
 const productIdeas = [
   {
     name: 'Tim AI',
+    nameEn: 'AI team',
+    english:
+      'A team of AI agents for engineering, marketing and finance. A coordinator plans the work, assigns tasks and checks the results.',
     text: 'Satu tim AI lengkap, dari engineering, marketing, sampai finance. Ada koordinator yang bikin rencana, bagi tugas, dan ngecek hasilnya sampai beres.',
   },
   {
     name: 'Pantau aplikasi',
+    nameEn: 'App monitoring',
+    english: 'Follow requests through your app, find slow steps and track down errors. Easy to set up.',
     text: 'Liat tiap request di aplikasi kamu jalan ke mana, mana yang lambat, mana yang error. Pasangnya gampang.',
   },
   {
     name: 'Template dashboard',
+    nameEn: 'Dashboard template',
+    english: 'A clean dashboard with warm colors, ready for your app.',
     text: 'Tampilan dashboard yang enak dilihat, warnanya hangat dan rapi. Tinggal pakai buat aplikasi kamu.',
   },
 ]
@@ -64,7 +81,7 @@ const field =
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
-    <meta name="theme-color" content="#141a2e" />
+    <Preferences title="Pinguin Charming | Simple tools for everyday tasks" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -76,80 +93,26 @@ const field =
     />
   </head>
   <body class="font-sans antialiased">
-    <header class="hero">
-      <div class="hero-scene" aria-hidden="true">
-        <div class="hero-stage wide">
-          <img src="/hero/studio-wide.webp" alt="" width="1920" height="1080" fetchpriority="high" />
-          <span class="lamp" style="--x: 82.5%; --y: 25%"></span>
-        </div>
-        <div class="hero-stage tall">
-          <img src="/hero/studio-tall.webp" alt="" width="941" height="1672" />
-          <span class="lamp" style="--x: 31%; --y: 66%"></span>
-        </div>
-        <div class="hero-rain"></div>
-        <div class="hero-shade"></div>
-      </div>
-      <div class="hero-anchor">
-            <figure class="desk" data-desk>
-            <svg viewBox="0 70 290 290" role="img" aria-label="Kotak Pinguin Charming mengirim kartu produk satu per satu ke kotak kiriman"></svg>
-            <figcaption>Lagi dikirim: <b data-product>Pichy DB</b></figcaption>
-          </figure>
-        <img
-          class="pichy-watch"
-          src="/pichy/mata-belo.webp"
-          alt="Pichy, maskot pinguin Pinguin Charming, nontonin kotak produk dikirim"
-          width="360"
-          height="582"
-        />
-      </div>
-      <div class="relative mx-auto flex min-h-[100svh] max-w-[1280px] flex-col px-4 sm:px-6">
-        <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
-          <a href="/" class="flex items-center gap-2.5 font-semibold">
-            <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
-            Pinguin Charming
-          </a>
-          <div class="ml-auto flex flex-wrap gap-6 text-sm text-fg/75">
-            <a href="#produk" class="hover:text-accent">Produk</a>
-            <a href="#custom" class="hover:text-accent">Punya ide?</a>
-            <a href="https://github.com/pinguincharming" class="hover:text-accent">GitHub</a>
-            <a href="/dukung" class="hover:text-accent">Dukung</a>
-          </div>
-        </nav>
+    <Hero />
 
-        <div class="hero-body">
-          <section class="flex max-w-[760px] flex-col items-start gap-7">
-            <p class="hero-kicker">Studio software kecil dari Indonesia</p>
-            <h1 class="font-display text-[clamp(40px,5.2vw,70px)] leading-[1.2] font-bold tracking-[-0.03em]">
-              Biar urusan digital kamu <span class="rounded-lg bg-accent px-2.5 text-bg">beres sendiri.</span>
-            </h1>
-            <p class="max-w-[560px] text-lg leading-relaxed text-fg/80 sm:text-[19px]">
-              Alat digital yang gampang dipakai siapa aja, dibikin satu per satu di meja ini. Sebagian besar gratis.
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <a href="#produk" class="rounded-[10px] bg-accent px-5.5 py-3.5 text-[15px] font-semibold text-bg hover:opacity-90"
-                >Lihat produk</a
-              >
-              <a href="#custom" class="rounded-[10px] border border-fg/30 px-5.5 py-3.5 text-[15px] backdrop-blur-sm hover:border-accent"
-                >Punya ide sendiri?</a
-              >
-            </div>
-          </section>
-
+    <main class="mx-auto max-w-[1200px] px-[clamp(22px,5vw,64px)] pt-6">
+      <section id="produk" class="flex scroll-mt-6 flex-col gap-6 pb-20">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-display text-3xl font-semibold sm:text-4xl" data-en="Pichy products">Produk Pichy</h2>
+          <label class="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-3 text-sm focus-within:border-accent">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+            <span class="sr-only" data-en="Search products">Cari produk</span>
+            <input id="search" type="search" class="w-36 outline-none placeholder:text-muted" placeholder="Cari produk" data-english="Search products" />
+          </label>
         </div>
-      </div>
-    </header>
-
-    <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
-      <div class="pt-20"></div>
-      <section id="produk" class="flex scroll-mt-6 flex-col gap-6 pb-24">
-        <h2 class="font-display text-[32px] font-bold tracking-[-0.02em]">Produk</h2>
+        <p id="no-products" hidden role="status" data-en="No matching products. Try another name.">Produk belum ketemu. Coba nama lain.</p>
         <div class="grid gap-5 md:grid-cols-2">
           {
             availableProducts.map((product) => (
-              <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors focus-within:border-accent hover:border-field">
+              <article data-product={product.name} class="soft flex min-w-0 flex-col overflow-hidden border border-line bg-card transition-colors focus-within:border-accent hover:border-field">
                 <img
                   src={product.image}
-                  alt={product.imageAlt}
+                  alt={product.imageAlt} data-english={product.altEn}
                   width="1120"
                   height="700"
                   loading="lazy"
@@ -158,9 +121,9 @@ const field =
                 />
                 <div class="flex flex-1 flex-col items-start gap-3 px-5 py-6 sm:p-7">
                   <h3 class="font-display text-2xl font-bold">{product.name}</h3>
-                  <p class="mb-2 leading-relaxed text-muted">{product.text}</p>
+                  <p data-en={product.english} class="mb-2 leading-relaxed text-muted">{product.text}</p>
                   <a
-                    href={product.href}
+                    href={product.href} data-en={product.ctaEn} data-english={`${product.ctaEn}: ${product.name}`}
                     aria-label={`${product.cta}: ${product.name}`}
                     class="mt-auto inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
@@ -174,13 +137,13 @@ const field =
       </section>
 
       <section class="mb-20 border-t border-line pt-6" aria-labelledby="ide-produk">
-        <h2 id="ide-produk" class="mb-5 font-display text-xl font-bold">Masih ide</h2>
+        <h2 id="ide-produk" class="mb-5 font-display text-xl font-bold"><span data-en="On the drawing board">Masih ide</span></h2>
         <div class="grid gap-5 md:grid-cols-3 md:gap-8">
           {
             productIdeas.map((product) => (
               <article>
-                <h3 class="mb-1 text-base font-semibold">{product.name}</h3>
-                <p class="text-sm leading-relaxed text-muted">{product.text}</p>
+                <h3 data-en={product.nameEn} class="mb-1 text-base font-semibold">{product.name}</h3>
+                <p data-en={product.english} class="text-sm leading-relaxed text-muted">{product.text}</p>
               </article>
             ))
           }
@@ -189,26 +152,26 @@ const field =
 
       <section
         id="custom"
-        class="mx-auto mb-6 flex max-w-[760px] scroll-mt-6 flex-col gap-8 rounded-[20px] border border-line bg-card px-5 py-8 sm:p-14"
+        class="soft mx-auto mb-6 flex max-w-[760px] scroll-mt-6 flex-col gap-8 border border-line bg-card px-5 py-8 sm:p-14"
       >
         <div class="flex flex-col items-center gap-2.5 text-center">
           <h2 class="font-display text-[clamp(30px,4vw,44px)] leading-[1.1] font-bold tracking-[-0.02em]">
-            Punya <span class="rounded-lg bg-accent px-2.5 text-bg">ide sendiri?</span>
+            <span data-en="Got">Punya</span> <span data-en="an idea?" class="rounded-lg bg-accent px-2.5 text-bg">ide sendiri?</span>
           </h2>
-          <p class="text-[17px] text-muted">Ada ide? Tulis dulu aja sini.</p>
+          <p class="text-[17px] text-muted"><span data-en="Tell us what you have in mind.">Ada ide? Tulis dulu aja sini.</span></p>
         </div>
         <form data-form="/api/idea" class="flex flex-col gap-7">
           <div class="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4">
             <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">1</span>
             <label class="flex flex-col gap-2">
-              <span class="text-[17px] font-semibold">Ide kamu</span>
-              <span class="text-sm leading-normal text-muted">Ceritain aja pakai bahasa sehari-hari, gak usah rapi.</span>
+              <span class="text-[17px] font-semibold"><span data-en="Your idea">Ide kamu</span></span>
+              <span class="text-sm leading-normal text-muted"><span data-en="Use your own words. A rough idea is fine.">Ceritain aja pakai bahasa sehari-hari, gak usah rapi.</span></span>
               <textarea
                 name="idea"
                 required
                 maxlength="5000"
                 rows="5"
-                placeholder="Misal: aplikasi kasir buat warung kopi, bisa catat stok dan laporan harian"
+                placeholder="Misal: aplikasi kasir buat warung kopi, bisa catat stok dan laporan harian" data-english="For example, a coffee shop register that tracks stock and daily sales"
                 class:list={[field, 'resize-y']}></textarea>
             </label>
           </div>
@@ -216,23 +179,23 @@ const field =
             <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">2</span>
             <label class="flex flex-col gap-2">
               <span class="text-[17px] font-semibold"
-                >Nama kamu <span class="text-sm font-normal text-faint">(boleh dikosongin)</span></span
+                ><span data-en="Your name ">Nama kamu </span><span class="text-sm font-normal text-faint"><span data-en="(optional)">(boleh dikosongin)</span></span></span
               >
-              <span class="text-sm leading-normal text-muted">Biar tau harus manggil kamu apa.</span>
-              <input name="name" type="text" maxlength="200" autocomplete="name" placeholder="Nama kamu" class={field} />
+              <span class="text-sm leading-normal text-muted"><span data-en="What should we call you?">Biar tau harus manggil kamu apa.</span></span>
+              <input name="name" type="text" maxlength="200" autocomplete="name" placeholder="Nama kamu" data-english="Your name" class={field} />
             </label>
           </div>
           <div class="grid grid-cols-[36px_minmax(0,1fr)] items-start gap-4">
             <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-accent font-bold text-bg">3</span>
             <label class="flex flex-col gap-2">
-              <span class="text-[17px] font-semibold">WhatsApp atau email</span>
-              <span class="text-sm leading-normal text-muted">Buat ngabarin kamu soal idenya. Gak bakal disebar.</span>
+              <span class="text-[17px] font-semibold"><span data-en="WhatsApp or email">WhatsApp atau email</span></span>
+              <span class="text-sm leading-normal text-muted"><span data-en="Only used to follow up about your idea. Never shared.">Buat ngabarin kamu soal idenya. Gak bakal disebar.</span></span>
               <input
                 name="contact"
                 type="text"
                 required
                 maxlength="200"
-                placeholder="0812... atau email@kamu.com"
+                placeholder="0812... atau email@kamu.com" data-english="Phone number or you@example.com"
                 class={field}
               />
             </label>
@@ -241,26 +204,25 @@ const field =
           <button
             type="submit"
             class="h-14 rounded-xl bg-accent text-[17px] font-bold text-bg hover:opacity-90 disabled:opacity-60"
-            >Kirim ide</button
+            ><span data-en="Send idea">Kirim ide</span></button
           >
           <p data-status class="-mt-3 text-center text-sm text-faint" aria-live="polite">
-            Nanti kamu dihubungi lewat kontak di atas.
+            <span data-en="Expect a reply using the contact details above.">Nanti kamu dihubungi lewat kontak di atas.</span>
           </p>
         </form>
         <p class="text-center text-sm text-muted">
-          Mau ngobrol langsung? Kenalan dulu di
-          <a href="https://jabbar-hafizh.github.io/" class="text-accent hover:underline">jabbar-hafizh.github.io</a>
+          <span data-en="Prefer to chat? Meet the creator at">Mau ngobrol langsung? Kenalan dulu di</span>{' '}<a href="https://jabbar-hafizh.github.io/" class="text-accent hover:underline">jabbar-hafizh.github.io</a>
         </p>
       </section>
 
       <section
         id="kabar"
-        class="mb-18 flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-line bg-card px-5 py-10 sm:p-14"
+        class="soft mb-18 flex flex-wrap items-center justify-between gap-6 border border-line bg-card px-5 py-10 sm:p-14"
       >
         <div class="flex max-w-[460px] flex-col gap-2">
-          <h2 class="font-display text-[28px] font-bold">Mau jadi yang pertama coba?</h2>
+          <h2 class="font-display text-[28px] font-bold"><span data-en="Want early access?">Mau jadi yang pertama coba?</span></h2>
           <p data-status class="text-[15px] text-muted" aria-live="polite">
-            Satu email tiap ada produk baru. Gak ada spam.
+            <span data-en="One email per new product. No spam.">Satu email tiap ada produk baru. Gak ada spam.</span>
           </p>
         </div>
         <form data-form="/api/subscribe" class="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -271,113 +233,50 @@ const field =
             type="email"
             required
             autocomplete="email"
-            placeholder="email@kamu.com"
+            placeholder="email@kamu.com" data-english="you@example.com"
             class="h-12 min-w-0 flex-1 rounded-[10px] border border-field bg-bg px-4 text-[15px] placeholder:text-faint focus:border-accent focus:outline-none sm:min-w-[240px]"
           />
           <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
           <button
             type="submit"
             class="h-12 rounded-[10px] bg-accent px-5 text-[15px] font-semibold text-bg hover:opacity-90 disabled:opacity-60"
-            >Kabarin ya</button
+            ><span data-en="Notify me">Kabarin ya</span></button
           >
         </form>
       </section>
 
       <footer class="flex flex-wrap justify-between gap-4 border-t border-line pt-7 pb-10 text-[13px] text-faint">
         <span
-          >© 2026 Pinguin Charming, dibikin oleh <a href="https://jabbar-hafizh.github.io/" class="hover:text-accent"
+          >© 2026 Pinguin Charming, <span data-en="made by">dibikin oleh</span> <a href="https://jabbar-hafizh.github.io/" class="hover:text-accent"
             >Abdul Jabbar Hafizh</a
           ></span
         >
-        <span class="flex gap-5">
-          <a href="/dukung" class="hover:text-accent">Dukung Pinguin Charming</a>
+        <span class="flex flex-wrap gap-5">
+          <a href="/dukung" class="hover:text-accent"><span data-en="Support Pinguin Charming">Dukung Pinguin Charming</span></a>
           <a href="https://github.com/pinguincharming" class="hover:text-accent">github.com/pinguincharming</a>
         </span>
       </footer>
-    </div>
-
+    </main>
     <script>
-      import { build, LOOP, MB, products, still, view } from '../iso/crate'
+      const search = document.querySelector<HTMLInputElement>('#search')
+      const products = document.querySelectorAll<HTMLElement>('[data-product]')
+      const empty = document.querySelector<HTMLElement>('#no-products')
+      search?.addEventListener('input', () => {
+        const term = search.value.trim().toLowerCase()
+        let matches = 0
+        for (const product of products) {
+          product.hidden = !product.dataset.product?.toLowerCase().includes(term)
+          if (!product.hidden) matches++
+        }
+        if (empty) empty.hidden = matches > 0
+      })
 
-      // The desk scene: loops while on screen, scrolling nudges it, dragging sideways scrubs it,
-      // and a tap sends the next card right away.
-      const figure = document.querySelector<HTMLElement>('[data-desk]')
-      const svg = figure?.querySelector('svg')
-      const label = figure?.querySelector<HTMLElement>('[data-product]')
-      if (figure && svg) {
-        const size = view[2]
-        let ppu = 1
-        const measure = () => {
-          const width = figure.getBoundingClientRect().width || 380
-          figure.style.setProperty('--k', String(width / 380))
-          ppu = width / size
-        }
-        measure()
-        new ResizeObserver(measure).observe(figure)
-        const render = build(svg, (i) => {
-          if (label) label.textContent = products[i] ?? ''
-        })
-        let time = still
-        render(time, 0, ppu)
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          MB.enabled = false
-        } else {
-          let frame = 0
-          let last = 0
-          let held = false
-          let pending = 0
-          const tick = (now: number) => {
-            const dt = last ? Math.min(1 / 24, Math.max(1 / 240, (now - last) / 1000)) : 1 / 60
-            last = now
-            const step = (held ? 0 : dt) + pending
-            pending = 0
-            time += step
-            render(time, (MB.shutter / 360) * Math.min(Math.abs(step), 1 / 12), ppu)
-            frame = requestAnimationFrame(tick)
-          }
-          new IntersectionObserver(([entry]) => {
-            cancelAnimationFrame(frame)
-            if (entry?.isIntersecting) {
-              last = 0
-              frame = requestAnimationFrame(tick)
-            }
-          }).observe(figure)
-          let lastScroll = scrollY
-          addEventListener(
-            'scroll',
-            () => {
-              const delta = scrollY - lastScroll
-              lastScroll = scrollY
-              pending += Math.max(-0.25, Math.min(0.25, delta / 900))
-            },
-            { passive: true },
-          )
-          let startX = 0
-          let lastX = 0
-          let dragging = false
-          figure.addEventListener('pointerdown', (e) => {
-            dragging = true
-            held = true
-            startX = lastX = e.clientX
-            figure.setPointerCapture(e.pointerId)
-            figure.classList.add('is-dragging')
-          })
-          figure.addEventListener('pointermove', (e) => {
-            if (!dragging) return
-            pending += ((e.clientX - lastX) / (figure.getBoundingClientRect().width || 1)) * 2.4
-            lastX = e.clientX
-          })
-          const up = (e: PointerEvent) => {
-            if (!dragging) return
-            dragging = false
-            held = false
-            figure.classList.remove('is-dragging')
-            // A tap skips to the start of the next card.
-            if (Math.abs(e.clientX - startX) < 6) time = (Math.floor(time / LOOP) + 1) * LOOP
-          }
-          figure.addEventListener('pointerup', up)
-          figure.addEventListener('pointercancel', up)
-        }
+      function showStatus(status: HTMLElement,id: string,en: string,success: boolean) {
+        status.dataset.id = id
+        status.dataset.en = en
+        status.textContent = document.documentElement.lang === 'en' ? en : id
+        status.classList.toggle('success', success)
+        status.classList.toggle('failed', !success)
       }
 
       // Both forms post JSON to the Worker and show the result in their [data-status] line.
@@ -393,21 +292,20 @@ const field =
               headers: { 'content-type': 'application/json' },
               body: JSON.stringify(Object.fromEntries(new FormData(form))),
             })
-            const data = (await res.json().catch(() => ({}))) as { error?: string }
-            if (!res.ok) throw new Error(data.error ?? 'Gagal kirim, coba lagi ya.')
-            form.reset()
+            const idea = form.dataset.form === '/api/idea'
+            if (res.ok) form.reset()
             if (status) {
-              status.textContent =
-                form.dataset.form === '/api/idea'
-                  ? 'Makasih! Idenya udah masuk, nanti kamu dihubungi ya.'
-                  : 'Sip, nanti dikabarin pas ada produk baru.'
-              status.style.color = 'var(--color-accent)'
+              const [id,en] = res.ok
+                ? idea ? ['Makasih! Idenya udah masuk, nanti kamu dihubungi ya.', 'Thanks! Your idea came through. Expect a reply soon.']
+                  : ['Sip, nanti dikabarin pas ada produk baru.', 'You’re on the list. Look out for the next release.']
+                : res.status === 400
+                  ? idea ? ['Ide sama kontaknya diisi dulu ya.', 'Enter your idea and contact details.']
+                    : ['Email-nya kayaknya belum bener, cek lagi ya.', 'Check your email address and try again.']
+                  : ['Gagal kirim, coba lagi ya.', 'Couldn’t send. Please try again.']
+              showStatus(status,id,en,res.ok)
             }
-          } catch (err) {
-            if (status) {
-              status.textContent = err instanceof Error ? err.message : 'Gagal kirim, coba lagi ya.'
-              status.style.color = '#f87171'
-            }
+          } catch {
+            if (status) showStatus(status,'Gagal kirim, coba lagi ya.', 'Couldn’t send. Please try again.', false)
           } finally {
             if (button) button.disabled = false
           }

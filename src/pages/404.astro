@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import Language from '../components/Language.astro'
+import Preferences from '../components/Preferences.astro'
 
 const title = 'Halaman gak ketemu · Pinguin Charming'
 ---
@@ -11,7 +13,7 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#141a2e" />
+    <Preferences title="Page not found | Pinguin Charming" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -24,27 +26,30 @@ const title = 'Halaman gak ketemu · Pinguin Charming'
   </head>
   <body class="font-sans antialiased">
     <main class="mx-auto flex min-h-[100svh] max-w-[720px] flex-col justify-center gap-6 px-6 py-12">
+      <div class="flex justify-between items-center gap-2">
       <a href="/" class="flex items-center gap-2.5 font-semibold">
         <img src="/pichy/icon.webp" alt="" width="28" height="28" class="size-7 rounded-[7px]" />
         Pinguin Charming
       </a>
-      <img src="/pichy/mata-belo.webp" alt="Pichy, maskot pinguin, kaget" width="360" height="582" class="mt-6 w-[110px]" />
+      <Language />
+      </div>
+      <img src="/pichy/mata-belo.webp" data-english="A surprised Pichy" alt="Pichy, maskot pinguin, kaget" width="360" height="582" class="mt-6 w-[110px]" />
       <p class="text-sm font-semibold tracking-[0.2em] text-muted">404</p>
       <h1 class="font-display text-[clamp(38px,7vw,68px)] leading-[1.2] font-bold tracking-[-0.03em]">
-        Halaman <span class="rounded-lg bg-accent px-2.5 text-bg">gak ketemu.</span>
+        <span data-en="Page">Halaman</span> <span class="rounded-lg bg-accent px-2.5 text-bg"><span data-en="not found.">gak ketemu.</span></span>
       </h1>
       <p class="max-w-[520px] text-lg leading-relaxed text-fg/80">
-        Linknya mungkin salah ketik, atau halamannya udah pindah. Balik ke beranda aja ya.
+        <span data-en="The link might have a typo or the page may have moved.">Linknya mungkin salah ketik, atau halamannya udah pindah. Balik ke beranda aja ya.</span>
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="/" class="rounded-[10px] bg-accent px-5.5 py-3.5 text-[15px] font-semibold text-bg hover:opacity-90">
-          Ke beranda
+          <span data-en="Back home">Ke beranda</span>
         </a>
         <a
           href="/#produk"
           class="rounded-[10px] border border-field px-5.5 py-3.5 text-[15px] font-semibold hover:border-accent"
         >
-          Lihat produk
+          <span data-en="Explore products">Lihat produk</span>
         </a>
       </div>
     </main>
