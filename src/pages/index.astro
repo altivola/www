@@ -255,8 +255,8 @@ const field =
       const mobile = /Android|iPhone|iPad/.test(ua)
       const platform = mobile ? null : /Mac/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'windows' : null
       const downloads = {
-        mac: { file: 'altivola-db-macos-arm64.dmg', id: 'Download buat Mac', en: 'Download for Mac' },
-        windows: { file: 'altivola-db-windows-x64-setup.exe', id: 'Download buat Windows', en: 'Download for Windows' },
+        mac: { file: 'pichy-db-macos-arm64.dmg', id: 'Download buat Mac', en: 'Download for Mac' },
+        windows: { file: 'pichy-db-windows-x64-setup.exe', id: 'Download buat Windows', en: 'Download for Windows' },
       }
       const button = document.querySelector<HTMLAnchorElement>('[data-download]')
       const other = document.querySelector<HTMLElement>('[data-download-other]')
